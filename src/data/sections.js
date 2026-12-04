@@ -10,8 +10,6 @@ export const NAV_ITEMS = [
 
 export const HERO_PLACEHOLDER = {
   badge: '[Status / Availability Placeholder]',
-  name: '[Your Name]',
-  role: '[Role / Focus Area Placeholder]',
   summary:
     '[Short introductory summary placeholder describing your focus, background, and what visitors can explore on this page.]',
   highlights: [
