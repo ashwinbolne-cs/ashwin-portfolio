@@ -1,5 +1,6 @@
 import { ArrowRight, Mail } from 'lucide-react'
 import { m, useReducedMotion } from 'motion/react'
+import { PROFILE } from '../../data/profile'
 import { HERO_PLACEHOLDER } from '../../data/sections'
 import { getInteractiveMotion } from '../../lib/motion'
 import { Reveal, StaggerGroup, StaggerItem } from '../ui/Reveal'
@@ -30,9 +31,9 @@ export default function HeroSection() {
           </StaggerItem>
 
           <StaggerItem className="space-y-3">
-            <h1 className="text-ink-primary">{HERO_PLACEHOLDER.name}</h1>
+            <h1 className="text-ink-primary">{PROFILE.name}</h1>
             <p className="font-display text-lg font-medium text-gradient-accent sm:text-xl md:text-2xl">
-              {HERO_PLACEHOLDER.role}
+              {PROFILE.title}
             </p>
           </StaggerItem>
 
