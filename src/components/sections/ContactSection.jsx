@@ -1,5 +1,5 @@
 import { ExternalLink, Mail, MapPin, Send } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
 import { CONTACT_PLACEHOLDER } from '../../data/sections'
 import { getInteractiveMotion } from '../../lib/motion'
 import { Reveal } from '../ui/Reveal'
@@ -91,8 +91,9 @@ export default function ContactSection() {
                   id="contact-name"
                   name="name"
                   type="text"
+                  autoComplete="name"
                   placeholder="[Your Name]"
-                  className="w-full rounded-md border border-edge-default bg-canvas-subtle px-3.5 py-2.5 text-sm text-ink-primary transition-colors duration-200 placeholder:text-ink-muted focus:border-edge-accent focus:ring-2 focus:ring-accent-blue-soft focus:outline-none"
+                  className="w-full rounded-md border border-edge-default bg-canvas-subtle px-3.5 py-2.5 text-sm text-ink-primary transition-colors duration-200 placeholder:text-ink-muted focus:border-accent-blue-bright focus:ring-2 focus:ring-accent-blue/30 focus:outline-none"
                 />
               </div>
 
@@ -107,8 +108,9 @@ export default function ContactSection() {
                   id="contact-email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   placeholder="[email@example.com]"
-                  className="w-full rounded-md border border-edge-default bg-canvas-subtle px-3.5 py-2.5 text-sm text-ink-primary transition-colors duration-200 placeholder:text-ink-muted focus:border-edge-accent focus:ring-2 focus:ring-accent-blue-soft focus:outline-none"
+                  className="w-full rounded-md border border-edge-default bg-canvas-subtle px-3.5 py-2.5 text-sm text-ink-primary transition-colors duration-200 placeholder:text-ink-muted focus:border-accent-blue-bright focus:ring-2 focus:ring-accent-blue/30 focus:outline-none"
                 />
               </div>
             </div>
@@ -125,7 +127,7 @@ export default function ContactSection() {
                 name="message"
                 rows={4}
                 placeholder="[Message placeholder...]"
-                className="w-full resize-y rounded-md border border-edge-default bg-canvas-subtle px-3.5 py-2.5 text-sm text-ink-primary transition-colors duration-200 placeholder:text-ink-muted focus:border-edge-accent focus:ring-2 focus:ring-accent-blue-soft focus:outline-none"
+                className="w-full resize-y rounded-md border border-edge-default bg-canvas-subtle px-3.5 py-2.5 text-sm text-ink-primary transition-colors duration-200 placeholder:text-ink-muted focus:border-accent-blue-bright focus:ring-2 focus:ring-accent-blue/30 focus:outline-none"
               />
             </div>
 
@@ -133,7 +135,7 @@ export default function ContactSection() {
               <p className="text-xs text-ink-muted">
                 [Form submission handler placeholder]
               </p>
-              <motion.button
+              <m.button
                 type="submit"
                 {...buttonMotion}
                 className="group inline-flex items-center gap-2 rounded-md bg-accent-blue px-4 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:bg-accent-blue-bright hover:text-ink-inverse"
@@ -143,7 +145,7 @@ export default function ContactSection() {
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
-              </motion.button>
+              </m.button>
             </div>
           </form>
         </Reveal>

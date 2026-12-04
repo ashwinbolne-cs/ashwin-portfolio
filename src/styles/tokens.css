@@ -18,11 +18,11 @@
   /* Foreground & Text Hierarchy */
   --ink-primary: #f3f5fa;
   --ink-secondary: #a8b0c4;
-  --ink-muted: #6e778c;
+  --ink-muted: #8892a8;
   --ink-inverse: #07080d;
 
   /* Restrained Accent Palette (Electric Blue & Violet) */
-  --accent-blue: #3b82f6;
+  --accent-blue: #2563eb;
   --accent-blue-bright: #60a5fa;
   --accent-blue-soft: rgba(59, 130, 246, 0.14);
   --accent-violet: #8b5cf6;

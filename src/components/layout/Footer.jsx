@@ -1,5 +1,5 @@
 import { ArrowUp } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
 import { NAV_ITEMS } from '../../data/sections'
 import { getInteractiveMotion } from '../../lib/motion'
 
@@ -34,7 +34,7 @@ export default function Footer() {
           ))}
         </nav>
 
-        <motion.a
+        <m.a
           href="#hero"
           {...buttonMotion}
           className="group inline-flex w-fit items-center gap-1.5 rounded-md border border-edge-default bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors duration-200 hover:border-edge-strong hover:text-ink-primary"
@@ -44,7 +44,7 @@ export default function Footer() {
             className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
             aria-hidden="true"
           />
-        </motion.a>
+        </m.a>
       </div>
     </footer>
   )

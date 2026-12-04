@@ -1,4 +1,4 @@
-import { MotionConfig } from 'motion/react'
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 import Footer from './components/layout/Footer'
 import Navbar from './components/layout/Navbar'
 import AboutSection from './components/sections/AboutSection'
@@ -13,22 +13,31 @@ import SkillsSection from './components/sections/SkillsSection'
 function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-dvh flex-col">
-        <Navbar />
+      <LazyMotion features={domAnimation} strict>
+        <div className="flex min-h-dvh flex-col">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:border focus:border-edge-accent focus:bg-surface-elevated focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink-primary focus:shadow-elevated"
+          >
+            Skip to main content
+          </a>
 
-        <main className="flex-1">
-          <HeroSection />
-          <AboutSection />
-          <ResearchAreasSection />
-          <SkillsSection />
-          <ProjectsSection />
-          <ExperienceSection />
-          <CertificationsSection />
-          <ContactSection />
-        </main>
+          <Navbar />
 
-        <Footer />
-      </div>
+          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+            <HeroSection />
+            <AboutSection />
+            <ResearchAreasSection />
+            <SkillsSection />
+            <ProjectsSection />
+            <ExperienceSection />
+            <CertificationsSection />
+            <ContactSection />
+          </main>
+
+          <Footer />
+        </div>
+      </LazyMotion>
     </MotionConfig>
   )
 }

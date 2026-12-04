@@ -1,5 +1,5 @@
 import { ArrowUpRight, Folder } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
 import { PROJECTS_PLACEHOLDER } from '../../data/sections'
 import { getInteractiveMotion } from '../../lib/motion'
 import { StaggerGroup, StaggerItem } from '../ui/Reveal'
@@ -23,7 +23,7 @@ export default function ProjectsSection() {
       <StaggerGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {PROJECTS_PLACEHOLDER.map((project) => (
           <StaggerItem key={project.id} className="flex">
-            <motion.article
+            <m.article
               {...cardMotion}
               className="group surface-card flex w-full flex-col justify-between overflow-hidden transition-colors duration-200 hover:border-edge-strong"
             >
@@ -75,7 +75,7 @@ export default function ProjectsSection() {
                   </span>
                 </div>
               </div>
-            </motion.article>
+            </m.article>
           </StaggerItem>
         ))}
       </StaggerGroup>

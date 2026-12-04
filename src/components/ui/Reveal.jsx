@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
 import {
   MOTION_DURATION,
   MOTION_EASE,
@@ -31,19 +31,19 @@ export function Reveal({
 
   if (immediate) {
     return (
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={transition}
         className={className}
       >
         {children}
-      </motion.div>
+      </m.div>
     )
   }
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_ONCE}
@@ -51,7 +51,7 @@ export function Reveal({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -71,19 +71,19 @@ export function StaggerGroup({
 
   if (immediate) {
     return (
-      <motion.div
+      <m.div
         variants={staggerContainerVariants}
         initial="hidden"
         animate="visible"
         className={className}
       >
         {children}
-      </motion.div>
+      </m.div>
     )
   }
 
   return (
-    <motion.div
+    <m.div
       variants={staggerContainerVariants}
       initial="hidden"
       whileInView="visible"
@@ -91,7 +91,7 @@ export function StaggerGroup({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -106,8 +106,8 @@ export function StaggerItem({ children, className = '' }) {
   }
 
   return (
-    <motion.div variants={fadeUpVariants} className={className}>
+    <m.div variants={fadeUpVariants} className={className}>
       {children}
-    </motion.div>
+    </m.div>
   )
 }

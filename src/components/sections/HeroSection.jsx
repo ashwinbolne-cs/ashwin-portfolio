@@ -1,5 +1,5 @@
 import { ArrowRight, Mail } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
 import { HERO_PLACEHOLDER } from '../../data/sections'
 import { getInteractiveMotion } from '../../lib/motion'
 import { Reveal, StaggerGroup, StaggerItem } from '../ui/Reveal'
@@ -44,7 +44,7 @@ export default function HeroSection() {
 
           <StaggerItem>
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <motion.a
+              <m.a
                 href="#projects"
                 {...buttonMotion}
                 className="group inline-flex items-center gap-2 rounded-md bg-accent-blue px-5 py-2.5 text-sm font-medium text-ink-primary shadow-glow-blue transition-colors hover:bg-accent-blue-bright hover:text-ink-inverse"
@@ -54,8 +54,8 @@ export default function HeroSection() {
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
-              </motion.a>
-              <motion.a
+              </m.a>
+              <m.a
                 href="#contact"
                 {...buttonMotion}
                 className="inline-flex items-center gap-2 rounded-md border border-edge-default bg-surface px-5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-edge-strong hover:bg-surface-elevated"
@@ -65,7 +65,7 @@ export default function HeroSection() {
                   aria-hidden="true"
                 />
                 <span>Contact</span>
-              </motion.a>
+              </m.a>
             </div>
           </StaggerItem>
         </StaggerGroup>
