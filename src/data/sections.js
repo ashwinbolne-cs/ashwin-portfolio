@@ -73,33 +73,6 @@ export const SKILLS_PLACEHOLDER = [
   },
 ]
 
-export const PROJECTS_PLACEHOLDER = [
-  {
-    id: 'project-1',
-    title: '[Project Title 1]',
-    category: '[Category Placeholder]',
-    description:
-      '[Project summary placeholder describing the problem addressed, approach taken, and key outcome.]',
-    tags: ['[Tag 1]', '[Tag 2]', '[Tag 3]'],
-  },
-  {
-    id: 'project-2',
-    title: '[Project Title 2]',
-    category: '[Category Placeholder]',
-    description:
-      '[Project summary placeholder describing the architecture, scope, and notable results.]',
-    tags: ['[Tag 1]', '[Tag 2]', '[Tag 3]'],
-  },
-  {
-    id: 'project-3',
-    title: '[Project Title 3]',
-    category: '[Category Placeholder]',
-    description:
-      '[Project summary placeholder describing the purpose, design choices, and impact.]',
-    tags: ['[Tag 1]', '[Tag 2]', '[Tag 3]'],
-  },
-]
-
 export const EXPERIENCE_PLACEHOLDER = [
   {
     id: 'exp-1',
