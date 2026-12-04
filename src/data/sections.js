@@ -1,3 +1,5 @@
+import { CONTACT } from './contact'
+
 export const NAV_ITEMS = [
   { id: 'about', label: 'About' },
   { id: 'research', label: 'Research Areas' },
@@ -8,24 +10,13 @@ export const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export const HERO_PLACEHOLDER = {
-  badge: '[Status / Availability Placeholder]',
-  summary:
-    '[Short introductory summary placeholder describing your focus, background, and what visitors can explore on this page.]',
-  highlights: [
-    { label: '[Focus Metric 1]', value: '[Value]' },
-    { label: '[Focus Metric 2]', value: '[Value]' },
-    { label: '[Focus Metric 3]', value: '[Value]' },
-  ],
-}
-
 export const ABOUT_PLACEHOLDER = {
   paragraphs: [
     '[Primary biography placeholder: share an overview of your background, interests, and approach to your work.]',
     '[Secondary biography placeholder: highlight current priorities, methodologies, or areas of curiosity.]',
   ],
   details: [
-    { label: 'Location', value: '[City, Country Placeholder]' },
+    { label: 'Location', value: CONTACT.location },
     { label: 'Current Focus', value: '[Focus Area Placeholder]' },
     { label: 'Languages / Interests', value: '[Details Placeholder]' },
   ],
@@ -72,58 +63,3 @@ export const SKILLS_PLACEHOLDER = [
     items: ['[Skill 1]', '[Skill 2]', '[Skill 3]', '[Skill 4]', '[Skill 5]'],
   },
 ]
-
-export const EXPERIENCE_PLACEHOLDER = [
-  {
-    id: 'exp-1',
-    role: '[Role / Position Title 1]',
-    organization: '[Organization / Institution Placeholder]',
-    period: '[Start Date – End Date]',
-    location: '[Location Placeholder]',
-    summary:
-      '[Placeholder summary of responsibilities, key contributions, and scope of work in this role.]',
-  },
-  {
-    id: 'exp-2',
-    role: '[Role / Position Title 2]',
-    organization: '[Organization / Institution Placeholder]',
-    period: '[Start Date – End Date]',
-    location: '[Location Placeholder]',
-    summary:
-      '[Placeholder summary of responsibilities, collaboration, and outcomes achieved.]',
-  },
-]
-
-export const CERTIFICATIONS_PLACEHOLDER = [
-  {
-    id: 'cert-1',
-    title: '[Certification Title 1]',
-    issuer: '[Issuing Organization Placeholder]',
-    date: '[Issue Date Placeholder]',
-    credentialId: '[Credential ID Placeholder]',
-  },
-  {
-    id: 'cert-2',
-    title: '[Certification Title 2]',
-    issuer: '[Issuing Organization Placeholder]',
-    date: '[Issue Date Placeholder]',
-    credentialId: '[Credential ID Placeholder]',
-  },
-  {
-    id: 'cert-3',
-    title: '[Certification Title 3]',
-    issuer: '[Issuing Organization Placeholder]',
-    date: '[Issue Date Placeholder]',
-    credentialId: '[Credential ID Placeholder]',
-  },
-]
-
-export const CONTACT_PLACEHOLDER = {
-  email: '[email@example.com]',
-  location: '[Location Placeholder]',
-  links: [
-    { label: '[Profile Link 1]', href: '#contact' },
-    { label: '[Profile Link 2]', href: '#contact' },
-    { label: '[Profile Link 3]', href: '#contact' },
-  ],
-}

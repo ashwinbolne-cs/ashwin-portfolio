@@ -1,7 +1,6 @@
 import { ArrowRight, Mail } from 'lucide-react'
 import { m, useReducedMotion } from 'motion/react'
 import { PROFILE } from '../../data/profile'
-import { HERO_PLACEHOLDER } from '../../data/sections'
 import { getInteractiveMotion } from '../../lib/motion'
 import { Reveal, StaggerGroup, StaggerItem } from '../ui/Reveal'
 
@@ -26,7 +25,7 @@ export default function HeroSection() {
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-accent-blue-bright"
               />
-              <span>{HERO_PLACEHOLDER.badge}</span>
+              <span>{PROFILE.availability}</span>
             </div>
           </StaggerItem>
 
@@ -39,7 +38,7 @@ export default function HeroSection() {
 
           <StaggerItem>
             <p className="max-w-2xl text-base leading-relaxed text-ink-secondary md:text-lg">
-              {HERO_PLACEHOLDER.summary}
+              {PROFILE.summary}
             </p>
           </StaggerItem>
 
@@ -85,7 +84,7 @@ export default function HeroSection() {
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
-                {HERO_PLACEHOLDER.highlights.map((item) => (
+                {PROFILE.highlights.map((item) => (
                   <div
                     key={item.label}
                     className="flex items-center justify-between rounded-md border border-edge-subtle bg-canvas-subtle/80 px-4 py-3"
