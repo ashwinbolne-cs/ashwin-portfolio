@@ -19,12 +19,21 @@
   --color-ink-muted: var(--ink-muted);
   --color-ink-inverse: var(--ink-inverse);
 
+  --color-accent-emerald: var(--accent-emerald);
+  --color-accent-emerald-bright: var(--accent-emerald-bright);
+  --color-accent-emerald-soft: var(--accent-emerald-soft);
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-teal-bright: var(--accent-teal-bright);
+  --color-accent-teal-soft: var(--accent-teal-soft);
+
   --color-accent-blue: var(--accent-blue);
   --color-accent-blue-bright: var(--accent-blue-bright);
   --color-accent-blue-soft: var(--accent-blue-soft);
   --color-accent-violet: var(--accent-violet);
   --color-accent-violet-bright: var(--accent-violet-bright);
   --color-accent-violet-soft: var(--accent-violet-soft);
+
+  --color-grid-line: var(--grid-line-color);
 
   --color-status-success: var(--status-success);
   --color-status-warning: var(--status-warning);
@@ -235,5 +244,116 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .text-justify-clean {
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+    overflow-wrap: break-word;
+  }
+
+  @media (max-width: 639px) {
+    .text-justify-clean {
+      hyphens: auto;
+    }
+  }
+
+  .bg-tech-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 85% 78% at 50% 42%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 42%, #000 35%, transparent 100%);
+  }
+}
+
+/* Unlayered mobile tap-to-lift state so Tailwind transition utilities and
+   Motion inline transforms never block the synchronized lift + highlight. */
+.surface-card {
+  transition:
+    translate 220ms var(--motion-ease-standard),
+    border-color 220ms ease-out,
+    box-shadow 220ms ease-out;
+}
+
+.surface-card[data-card-active='true'] {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-token-glow-blue);
+  translate: 0 -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card[data-card-active='true'] {
+    translate: none;
+  }
+}
+
+/* Light-theme contrast safeguard (unlayered to override @layer utilities) for
+   untouched sections pairing bg-accent-blue with text-ink-primary. */
+[data-theme='light'] .bg-accent-blue.text-ink-primary {
+  color: var(--ink-inverse);
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes core-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.intel-radar-sweep {
+  transform-origin: 200px 200px;
+  animation: radar-sweep 12.5s linear infinite;
+}
+
+.intel-core-spin-slow {
+  transform-origin: 200px 200px;
+  animation: radar-sweep 42s linear infinite reverse;
+}
+
+.intel-node-pulse {
+  animation: core-pulse 4.5s ease-in-out infinite;
+}
+
+.intel-node-pulse-delay {
+  animation: core-pulse 4.5s ease-in-out 2.2s infinite;
+}
+
+@keyframes robot-autoplay-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.robot-autoplay-bar {
+  animation-name: robot-autoplay-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intel-radar-sweep,
+  .intel-core-spin-slow,
+  .intel-node-pulse,
+  .intel-node-pulse-delay,
+  .robot-autoplay-bar {
+    animation: none;
   }
 }

@@ -2,7 +2,7 @@ import { Reveal } from './Reveal'
 
 /**
  * Reusable section shell enforcing consistent spacing, responsive container
- * width, and typographic header hierarchy across all page sections.
+ * width, and a single combined emerald heading across all page sections.
  */
 export default function Section({
   id,
@@ -20,15 +20,14 @@ export default function Section({
       <div className="container-shell">
         {(eyebrow || title || description) && (
           <Reveal>
-            <header className="mb-10 max-w-2xl md:mb-12">
-              {eyebrow && (
-                <p className="mb-3 font-mono text-xs font-medium tracking-widest text-accent-blue-bright uppercase">
-                  {eyebrow}
-                </p>
+            <header className="mb-8 max-w-2xl md:mb-10">
+              {(eyebrow || title) && (
+                <h2 className="font-display text-[clamp(1.125rem,0.7vw+0.95rem,1.5rem)] leading-tight font-normal tracking-wide text-accent-emerald-bright uppercase">
+                  {eyebrow || title}
+                </h2>
               )}
-              {title && <h2 className="text-ink-primary">{title}</h2>}
               {description && (
-                <p className="mt-3 text-base leading-relaxed text-ink-secondary md:text-lg">
+                <p className="mt-3 text-[0.9375rem] leading-[1.6] font-normal text-ink-secondary md:mt-3.5 md:text-[1rem]">
                   {description}
                 </p>
               )}

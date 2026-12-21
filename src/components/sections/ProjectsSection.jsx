@@ -1,11 +1,15 @@
 import { useState } from 'react'
-import { m, useReducedMotion } from 'motion/react'
+import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import {
   ALL_PROJECTS_CATEGORY,
   PROJECTS,
   PROJECT_CATEGORIES,
 } from '../../data/projects'
-import { getInteractiveMotion } from '../../lib/motion'
+import {
+  MOTION_DURATION,
+  MOTION_EASE,
+  getInteractiveMotion,
+} from '../../lib/motion'
 import ProjectCard from '../ui/ProjectCard'
 import { Reveal, StaggerGroup, StaggerItem } from '../ui/Reveal'
 import Section from '../ui/Section'
@@ -25,7 +29,7 @@ export default function ProjectsSection() {
   const filteredProjects =
     activeCategory === ALL_PROJECTS_CATEGORY
       ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeCategory)
+      : PROJECTS.filter((project) => project.type === activeCategory)
 
   const handleCategoryChange = (category) => {
     setActiveCategory(category)
@@ -37,7 +41,7 @@ export default function ProjectsSection() {
       id="projects"
       eyebrow="04 / Projects"
       title="Projects"
-      description="[Section subtitle placeholder highlighting selected work and case studies.]"
+      description="Building practical security tools and research projects to investigate vulnerabilities, strengthen digital systems, and explore emerging security challenges."
     >
       <Reveal>
         <div
@@ -56,8 +60,8 @@ export default function ProjectsSection() {
                 onClick={() => handleCategoryChange(category)}
                 className={`rounded-pill border px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
                   isActive
-                    ? 'border-edge-accent bg-accent-blue-soft text-accent-blue-bright'
-                    : 'border-edge-default bg-surface text-ink-secondary hover:border-edge-strong hover:text-ink-primary'
+                    ? 'border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright shadow-sm'
+                    : 'border-edge-default bg-surface text-ink-secondary hover:border-edge-accent hover:text-ink-primary'
                 }`}
               >
                 {category}
@@ -67,25 +71,38 @@ export default function ProjectsSection() {
         </div>
       </Reveal>
 
-      {filteredProjects.length > 0 ? (
-        <StaggerGroup
+      <AnimatePresence mode="wait">
+        <m.div
           key={activeCategory}
-          immediate={hasFiltered}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          initial={
+            prefersReducedMotion || !hasFiltered
+              ? false
+              : { opacity: 0, y: 8 }
+          }
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+          transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE }}
         >
-          {filteredProjects.map((project) => (
-            <StaggerItem key={project.id} className="flex">
-              <ProjectCard project={project} />
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      ) : (
-        <div className="surface-card p-8 text-center">
-          <p className="text-sm text-ink-muted">
-            [No projects listed in this category yet.]
-          </p>
-        </div>
-      )}
+          {filteredProjects.length > 0 ? (
+            <StaggerGroup
+              immediate={hasFiltered}
+              className="grid gap-6 md:grid-cols-2"
+            >
+              {filteredProjects.map((project) => (
+                <StaggerItem key={project.id} className="flex">
+                  <ProjectCard project={project} />
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          ) : (
+            <div className="surface-card p-8 text-center">
+              <p className="text-sm text-ink-muted">
+                No projects listed in this category yet.
+              </p>
+            </div>
+          )}
+        </m.div>
+      </AnimatePresence>
     </Section>
   )
 }

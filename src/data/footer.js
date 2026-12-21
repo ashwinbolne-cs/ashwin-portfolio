@@ -8,12 +8,12 @@ import { NAV_ITEMS } from './sections'
  */
 export const FOOTER = {
   brand: PROFILE.name,
-  copyright: '[Copyright Notice Placeholder]',
+  copyright: `© ${new Date().getFullYear()} ${PROFILE.name}. All rights reserved.`,
   navigationLinks: NAV_ITEMS.map((item) => ({
     id: item.id,
     label: item.label,
     href: `#${item.id}`,
   })),
   socialLinks: CONTACT_SOCIAL_LINKS,
-  backToTopLabel: 'Back to top',
+  backToTopLabel: 'Back to Top',
 }

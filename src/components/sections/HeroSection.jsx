@@ -1,12 +1,18 @@
-import { ArrowRight, Mail } from 'lucide-react'
+import { ArrowRight, Download, Mail } from 'lucide-react'
 import { m, useReducedMotion } from 'motion/react'
 import { PROFILE } from '../../data/profile'
 import { getInteractiveMotion } from '../../lib/motion'
-import { Reveal, StaggerGroup, StaggerItem } from '../ui/Reveal'
+import CyberHeroEnvironment from '../hero/CyberHeroEnvironment'
+import { StaggerGroup, StaggerItem } from '../ui/Reveal'
+
+const RESUME_URL = '/resume.pdf'
+const RESUME_FILENAME = 'Ashwin-Bolne-Resume.pdf'
+// Flip to true after adding public/resume.pdf
+const RESUME_AVAILABLE = false
 
 /**
- * Primary hero section with restrained dark gradient accents and clearly
- * marked placeholder identity, role, summary, and overview highlights.
+ * Refined portfolio hero prioritizing identity, role, concise introduction,
+ * and clear CTAs alongside the frameless 3D baby robot experience.
  */
 export default function HeroSection() {
   const prefersReducedMotion = useReducedMotion()
@@ -15,90 +21,106 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative scroll-mt-16 overflow-hidden py-16 md:py-24 lg:py-28"
+      className="relative scroll-mt-16 overflow-hidden py-8 md:py-12 lg:py-14"
     >
-      <div className="container-shell grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <StaggerGroup immediate className="space-y-6 lg:col-span-7">
-          <StaggerItem>
-            <div className="inline-flex items-center gap-2 rounded-pill border border-edge-accent bg-accent-blue-soft px-3.5 py-1.5 text-xs font-medium text-accent-blue-bright">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-accent-blue-bright"
-              />
-              <span>{PROFILE.availability}</span>
-            </div>
-          </StaggerItem>
+      {/* Subtle masked technical grid backdrop */}
+      <div
+        aria-hidden="true"
+        className="bg-tech-grid pointer-events-none absolute inset-0 opacity-75"
+      />
 
-          <StaggerItem className="space-y-3">
-            <h1 className="text-ink-primary">{PROFILE.name}</h1>
-            <p className="font-display text-lg font-medium text-gradient-accent sm:text-xl md:text-2xl">
+      <div className="container-shell relative grid items-center gap-8 md:gap-10 lg:grid-cols-12 lg:gap-8">
+        <StaggerGroup
+          immediate
+          className="order-2 space-y-4 lg:order-1 lg:col-span-5"
+        >
+          <StaggerItem className="space-y-2.5 text-center lg:text-left">
+            <h1 className="text-[clamp(2.25rem,3vw+1rem,3.25rem)] leading-[1.06] font-semibold tracking-tight text-ink-primary">
+              {PROFILE.name}
+            </h1>
+            <p className="font-display text-[clamp(1.0625rem,0.5vw+0.875rem,1.3125rem)] leading-snug font-medium text-gradient-accent">
               {PROFILE.title}
             </p>
           </StaggerItem>
 
           <StaggerItem>
-            <p className="max-w-2xl text-base leading-relaxed text-ink-secondary md:text-lg">
+            <p className="text-justify-clean mx-auto max-w-md text-[0.9375rem] leading-[1.65] font-normal text-ink-secondary md:max-w-lg md:text-[1rem] lg:mx-0">
               {PROFILE.summary}
             </p>
           </StaggerItem>
 
           <StaggerItem>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <m.a
-                href="#projects"
-                {...buttonMotion}
-                className="group inline-flex items-center gap-2 rounded-md bg-accent-blue px-5 py-2.5 text-sm font-medium text-ink-primary shadow-glow-blue transition-colors hover:bg-accent-blue-bright hover:text-ink-inverse"
-              >
-                <span>View Projects</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </m.a>
-              <m.a
-                href="#contact"
-                {...buttonMotion}
-                className="inline-flex items-center gap-2 rounded-md border border-edge-default bg-surface px-5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-edge-strong hover:bg-surface-elevated"
-              >
-                <Mail
-                  className="h-4 w-4 text-accent-violet-bright"
-                  aria-hidden="true"
-                />
-                <span>Contact</span>
-              </m.a>
+            <div className="space-y-2 pt-1">
+              <div className="flex flex-col items-center gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  <m.a
+                    href="#projects"
+                    {...buttonMotion}
+                    className="group inline-flex items-center gap-1.5 rounded-md bg-accent-emerald px-4 py-2 text-[0.8125rem] font-medium whitespace-nowrap text-[#f4f8f6] shadow-glow-blue transition-colors duration-200 hover:bg-accent-emerald-bright hover:text-ink-inverse"
+                  >
+                    <span>Explore Projects</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </m.a>
+                  <m.a
+                    href="#contact"
+                    {...buttonMotion}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-edge-default bg-surface px-4 py-2 text-[0.8125rem] font-medium whitespace-nowrap text-ink-primary transition-colors duration-200 hover:border-edge-strong hover:bg-surface-elevated"
+                  >
+                    <Mail
+                      className="h-3.5 w-3.5 text-ink-secondary"
+                      aria-hidden="true"
+                    />
+                    <span>Get in Touch</span>
+                  </m.a>
+                </div>
+                {RESUME_AVAILABLE ? (
+                  <m.a
+                    href={RESUME_URL}
+                    download={RESUME_FILENAME}
+                    {...buttonMotion}
+                    className="group inline-flex items-center gap-1.5 rounded-md border border-edge-default bg-surface px-4 py-2 text-[0.8125rem] font-medium whitespace-nowrap text-ink-primary transition-colors duration-200 hover:border-edge-accent hover:bg-surface-elevated"
+                  >
+                    <Download
+                      className="h-3.5 w-3.5 text-accent-emerald-bright transition-transform duration-200 group-hover:translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>Download Resume</span>
+                  </m.a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    aria-describedby="resume-unavailable-note"
+                    title="Resume PDF not added yet (public/resume.pdf)"
+                    className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-md border border-dashed border-edge-default bg-surface/60 px-4 py-2 text-[0.8125rem] font-medium whitespace-nowrap text-ink-muted opacity-80"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Download Resume</span>
+                  </button>
+                )}
+              </div>
+              {!RESUME_AVAILABLE && (
+                <p
+                  id="resume-unavailable-note"
+                  className="text-center text-[11px] text-ink-muted lg:text-left"
+                >
+                  Resume PDF not added yet (place it at{' '}
+                  <code className="font-mono text-[10.5px] text-ink-secondary">
+                    public/resume.pdf
+                  </code>
+                  ).
+                </p>
+              )}
             </div>
           </StaggerItem>
         </StaggerGroup>
 
-        <aside className="lg:col-span-5">
-          <Reveal immediate delay={0.14}>
-            <div className="surface-card space-y-5 p-6 md:p-7">
-              <div className="flex items-center justify-between border-b border-edge-subtle pb-4">
-                <span className="font-mono text-xs tracking-wider text-ink-muted uppercase">
-                  [Profile Overview Placeholder]
-                </span>
-                <span
-                  className="h-2 w-2 rounded-full bg-accent-violet-bright"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
-                {PROFILE.highlights.map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex items-center justify-between rounded-md border border-edge-subtle bg-canvas-subtle/80 px-4 py-3"
-                  >
-                    <span className="text-xs text-ink-secondary">{item.label}</span>
-                    <span className="font-mono text-sm font-medium text-ink-primary">
-                      {item.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </aside>
+        <div className="order-1 lg:order-2 lg:col-span-7">
+          <CyberHeroEnvironment />
+        </div>
       </div>
     </section>
   )
