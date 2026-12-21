@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 import Footer from './components/layout/Footer'
 import Navbar from './components/layout/Navbar'
@@ -11,6 +12,44 @@ import ResearchAreasSection from './components/sections/ResearchAreasSection'
 import SkillsSection from './components/sections/SkillsSection'
 
 function App() {
+  // Touch-device tap-to-lift support across all portfolio cards without
+  // altering desktop hover behaviour. Tapping another card moves the active state.
+  useEffect(() => {
+    let activeCard = null
+    const touchMedia = window.matchMedia?.('(hover: none), (pointer: coarse)')
+
+    const clearActive = () => {
+      if (activeCard) {
+        activeCard.removeAttribute('data-card-active')
+        activeCard = null
+      }
+    }
+
+    const handlePointerDown = (event) => {
+      const isTouchInteraction =
+        event.pointerType === 'touch' ||
+        event.pointerType === 'pen' ||
+        Boolean(touchMedia?.matches)
+      if (!isTouchInteraction) return
+
+      const card = event.target?.closest?.('.surface-card')
+      if (!card) {
+        clearActive()
+        return
+      }
+      if (card === activeCard) return
+      clearActive()
+      card.setAttribute('data-card-active', 'true')
+      activeCard = card
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown, { passive: true })
+    return () => {
+      clearActive()
+      document.removeEventListener('pointerdown', handlePointerDown)
+    }
+  }, [])
+
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation} strict>

@@ -32,7 +32,7 @@ export function Reveal({
   if (immediate) {
     return (
       <m.div
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 22 }}
         animate={{ opacity: 1, y: 0 }}
         transition={transition}
         className={className}
@@ -44,7 +44,7 @@ export function Reveal({
 
   return (
     <m.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_ONCE}
       transition={transition}

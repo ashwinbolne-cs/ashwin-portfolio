@@ -4,16 +4,16 @@ import { StaggerGroup, StaggerItem } from '../ui/Reveal'
 import Section from '../ui/Section'
 
 /**
- * Certifications section displaying credential entries sourced from
+ * Certifications and training section displaying entries sourced from
  * src/data/certifications.js.
  */
 export default function CertificationsSection() {
   return (
     <Section
       id="certifications"
-      eyebrow="06 / Certifications"
-      title="Certifications"
-      description="[Section subtitle placeholder listing credentials, training, or verifications.]"
+      eyebrow="06 / Certifications & Training"
+      title="Certifications & Training"
+      description="Completed credentials and ongoing hands-on security training in cybersecurity."
     >
       {CERTIFICATIONS.length > 0 ? (
         <StaggerGroup className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -26,7 +26,7 @@ export default function CertificationsSection() {
       ) : (
         <div className="surface-card p-8 text-center">
           <p className="text-sm text-ink-muted">
-            [No certifications listed yet.]
+            No certifications or training listed yet.
           </p>
         </div>
       )}

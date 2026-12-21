@@ -12,7 +12,7 @@ export default function ExperienceSection() {
       id="experience"
       eyebrow="05 / Experience"
       title="Experience"
-      description="[Section subtitle placeholder outlining professional or academic timeline.]"
+      description="Professional experience and independent security research, reflecting my journey across software engineering and cybersecurity."
     >
       {EXPERIENCE.length > 0 ? (
         <StaggerGroup className="space-y-4">
@@ -25,7 +25,7 @@ export default function ExperienceSection() {
       ) : (
         <div className="surface-card p-8 text-center">
           <p className="text-sm text-ink-muted">
-            [No experience entries listed yet.]
+            No experience entries listed yet.
           </p>
         </div>
       )}
