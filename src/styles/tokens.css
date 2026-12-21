@@ -1,33 +1,43 @@
 /*
  * Global Design Tokens
- * Dark, futuristic aesthetic with deep charcoal surfaces and restrained
- * electric blue & violet accents.
+ * Predominantly neutral charcoal / off-white cyber-intelligence palette
+ * with restrained emerald & teal accents and deliberate dark/light themes.
+ * Stronger illumination is reserved for the hero Intelligence Core visual.
  */
 
-:root {
+:root,
+[data-theme='dark'] {
   color-scheme: dark;
 
-  /* Surfaces & Backgrounds */
-  --bg-canvas: #07080d;
-  --bg-canvas-subtle: #0b0d14;
-  --bg-surface: #11131c;
-  --bg-surface-elevated: #171a26;
-  --bg-surface-muted: #1e2230;
-  --bg-surface-glass: rgba(17, 19, 28, 0.72);
+  /* Surfaces & Backgrounds — neutral charcoal with subtle forest depth */
+  --bg-canvas: #0c0f0e;
+  --bg-canvas-subtle: #101513;
+  --bg-surface: #141a18;
+  --bg-surface-elevated: #1a221f;
+  --bg-surface-muted: #212b27;
+  --bg-surface-glass: rgba(12, 15, 14, 0.78);
 
   /* Foreground & Text Hierarchy */
-  --ink-primary: #f3f5fa;
-  --ink-secondary: #a8b0c4;
-  --ink-muted: #8892a8;
-  --ink-inverse: #07080d;
+  --ink-primary: #edf2f0;
+  --ink-secondary: #aab7b2;
+  --ink-muted: #889791;
+  --ink-inverse: #0a0f0d;
 
-  /* Restrained Accent Palette (Electric Blue & Violet) */
-  --accent-blue: #2563eb;
-  --accent-blue-bright: #60a5fa;
-  --accent-blue-soft: rgba(59, 130, 246, 0.14);
-  --accent-violet: #8b5cf6;
-  --accent-violet-bright: #a78bfa;
-  --accent-violet-soft: rgba(139, 92, 246, 0.14);
+  /* Semantic Cyber-Intelligence Accents (restrained) */
+  --accent-emerald: #056b50;
+  --accent-emerald-bright: #34d399;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.1);
+  --accent-teal: #0f766e;
+  --accent-teal-bright: #2dd4bf;
+  --accent-teal-soft: rgba(20, 184, 166, 0.1);
+
+  /* Backward-compatible aliases for untouched portfolio sections */
+  --accent-blue: var(--accent-emerald);
+  --accent-blue-bright: var(--accent-emerald-bright);
+  --accent-blue-soft: var(--accent-emerald-soft);
+  --accent-violet: var(--accent-teal);
+  --accent-violet-bright: var(--accent-teal-bright);
+  --accent-violet-soft: var(--accent-teal-soft);
 
   /* Semantic Status Colors */
   --status-success: #34d399;
@@ -35,13 +45,25 @@
   --status-danger: #f87171;
 
   /* Subtle Borders & Dividers */
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-default: rgba(255, 255, 255, 0.11);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --border-accent: rgba(96, 165, 250, 0.36);
-  --border-violet: rgba(167, 139, 250, 0.34);
+  --border-subtle: rgba(237, 242, 240, 0.07);
+  --border-default: rgba(237, 242, 240, 0.12);
+  --border-strong: rgba(237, 242, 240, 0.2);
+  --border-accent: rgba(52, 211, 153, 0.28);
+  --border-violet: rgba(45, 212, 191, 0.26);
   --border-width-hairline: 1px;
   --border-width-focus: 2px;
+
+  /* Technical Grid & Intelligence Core Visual Tokens */
+  --grid-line-color: rgba(237, 242, 240, 0.032);
+  --core-surface: #0f1714;
+  --core-ring: rgba(52, 211, 153, 0.3);
+  --core-ring-subtle: rgba(237, 242, 240, 0.1);
+  --core-node: #5eead4;
+  --core-node-secondary: #34d399;
+  --core-edge: rgba(45, 212, 191, 0.26);
+  --core-grid: rgba(237, 242, 240, 0.045);
+  --core-glow-emerald: rgba(52, 211, 153, 0.22);
+  --core-glow-teal: rgba(45, 212, 191, 0.16);
 
   /* Typography Families */
   --font-family-sans:
@@ -94,30 +116,30 @@
   --radius-token-xl: 1.5rem;
   --radius-token-pill: 9999px;
 
-  /* Depth, Shadows & Gradients */
-  --shadow-token-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  /* Depth, Shadows & Restrained Gradients */
+  --shadow-token-sm: 0 1px 2px rgba(0, 0, 0, 0.38);
   --shadow-token-surface:
-    0 12px 32px -12px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    0 12px 32px -14px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
   --shadow-token-elevated:
-    0 24px 56px -16px rgba(0, 0, 0, 0.82),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --shadow-token-glow-blue: 0 0 36px -10px rgba(59, 130, 246, 0.35);
-  --shadow-token-glow-violet: 0 0 36px -10px rgba(139, 92, 246, 0.32);
+    0 24px 56px -18px rgba(0, 0, 0, 0.74),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-token-glow-blue: 0 0 28px -12px rgba(16, 185, 129, 0.32);
+  --shadow-token-glow-violet: 0 0 28px -12px rgba(20, 184, 166, 0.28);
 
   --gradient-ambient:
-    radial-gradient(60% 45% at 18% 0%, rgba(59, 130, 246, 0.11), transparent 70%),
-    radial-gradient(50% 40% at 82% 8%, rgba(139, 92, 246, 0.09), transparent 70%);
+    radial-gradient(58% 42% at 18% 0%, rgba(16, 185, 129, 0.055), transparent 72%),
+    radial-gradient(48% 38% at 84% 10%, rgba(20, 184, 166, 0.045), transparent 72%);
   --gradient-surface: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.025) 0%,
     rgba(255, 255, 255, 0) 100%
   );
-  --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  --gradient-accent: linear-gradient(135deg, #34d399 0%, #2dd4bf 100%);
   --gradient-border: linear-gradient(
     135deg,
-    rgba(96, 165, 250, 0.4),
-    rgba(139, 92, 246, 0.35),
+    rgba(52, 211, 153, 0.32),
+    rgba(45, 212, 191, 0.26),
     rgba(255, 255, 255, 0.06)
   );
 
@@ -126,6 +148,77 @@
   --motion-duration-fast: 150ms;
   --motion-duration-base: 250ms;
   --motion-duration-slow: 450ms;
+}
+
+/* Deliberate Light Theme — neutral alabaster with deep emerald/teal accents */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-canvas: #f5f7f6;
+  --bg-canvas-subtle: #edf1ef;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f2f5f3;
+  --bg-surface-muted: #e5ebe8;
+  --bg-surface-glass: rgba(245, 247, 246, 0.84);
+
+  --ink-primary: #111816;
+  --ink-secondary: #3c4a45;
+  --ink-muted: #556660;
+  --ink-inverse: #f5f7f6;
+
+  --accent-emerald: #065f46;
+  --accent-emerald-bright: #047857;
+  --accent-emerald-soft: rgba(4, 120, 87, 0.08);
+  --accent-teal: #115e59;
+  --accent-teal-bright: #0f766e;
+  --accent-teal-soft: rgba(15, 118, 110, 0.08);
+
+  --status-success: #047857;
+  --status-warning: #b45309;
+  --status-danger: #b91c1c;
+
+  --border-subtle: rgba(17, 24, 22, 0.08);
+  --border-default: rgba(17, 24, 22, 0.13);
+  --border-strong: rgba(17, 24, 22, 0.22);
+  --border-accent: rgba(4, 120, 87, 0.26);
+  --border-violet: rgba(15, 118, 110, 0.24);
+
+  --grid-line-color: rgba(17, 24, 22, 0.036);
+  --core-surface: #edf3f0;
+  --core-ring: rgba(4, 120, 87, 0.3);
+  --core-ring-subtle: rgba(17, 24, 22, 0.1);
+  --core-node: #0f766e;
+  --core-node-secondary: #047857;
+  --core-edge: rgba(4, 120, 87, 0.26);
+  --core-grid: rgba(17, 24, 22, 0.055);
+  --core-glow-emerald: rgba(5, 150, 105, 0.16);
+  --core-glow-teal: rgba(13, 148, 136, 0.13);
+
+  --shadow-token-sm: 0 1px 2px rgba(17, 24, 22, 0.06);
+  --shadow-token-surface:
+    0 10px 26px -14px rgba(17, 24, 22, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-token-elevated:
+    0 18px 42px -18px rgba(17, 24, 22, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-token-glow-blue: 0 8px 22px -10px rgba(4, 120, 87, 0.24);
+  --shadow-token-glow-violet: 0 8px 22px -10px rgba(15, 118, 110, 0.22);
+
+  --gradient-ambient:
+    radial-gradient(55% 40% at 16% 0%, rgba(4, 120, 87, 0.045), transparent 72%),
+    radial-gradient(46% 36% at 86% 8%, rgba(15, 118, 110, 0.04), transparent 72%);
+  --gradient-surface: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(245, 247, 246, 0.2) 100%
+  );
+  --gradient-accent: linear-gradient(135deg, #065f46 0%, #0f766e 100%);
+  --gradient-border: linear-gradient(
+    135deg,
+    rgba(4, 120, 87, 0.28),
+    rgba(15, 118, 110, 0.22),
+    rgba(17, 24, 22, 0.06)
+  );
 }
 
 /* Tablet breakpoint */

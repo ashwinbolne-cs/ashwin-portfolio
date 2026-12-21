@@ -1,4 +1,13 @@
-import { CONTACT } from './contact'
+export const HEADER_NAV_ITEMS = [
+  { id: 'hero', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'research', label: 'Research' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'contact', label: 'Contact' },
+]
 
 export const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -12,54 +21,111 @@ export const NAV_ITEMS = [
 
 export const ABOUT_PLACEHOLDER = {
   paragraphs: [
-    '[Primary biography placeholder: share an overview of your background, interests, and approach to your work.]',
-    '[Secondary biography placeholder: highlight current priorities, methodologies, or areas of curiosity.]',
+    "I'm an engineer focused on understanding how modern applications and digital systems work, where they fail, and how they can be secured. My interests include application security, vulnerability research, bug bounty hunting, penetration testing, and AI security.",
+    'I take a hands-on approach to learning security through technical exploration, application analysis, controlled testing environments, and vulnerability research. My goal is to deepen my technical expertise and contribute to building more secure and resilient digital systems.',
   ],
   details: [
-    { label: 'Location', value: CONTACT.location },
-    { label: 'Current Focus', value: '[Focus Area Placeholder]' },
-    { label: 'Languages / Interests', value: '[Details Placeholder]' },
+    { label: 'Location', value: 'Maharashtra, India' },
+    {
+      label: 'Current Focus',
+      value: 'Application Security & Vulnerability Research',
+    },
+    {
+      label: 'Security Interests',
+      value: 'Bug Bounty · Penetration Testing · AI Security',
+    },
   ],
 }
 
 export const RESEARCH_AREAS_PLACEHOLDER = [
   {
-    id: 'research-1',
-    title: '[Research Area 1]',
+    id: 'appsec-research',
+    title: 'Application Security Research',
     summary:
-      '[Concise description placeholder outlining the core question, domain, or scope of this research area.]',
-    tags: ['[Topic Tag 1]', '[Topic Tag 2]'],
+      'Exploring web application and API vulnerabilities, analysing security flaws, and understanding how weaknesses affect application security.',
+    tags: ['OWASP Top 10', 'API Security', 'Web Vulnerabilities'],
   },
   {
-    id: 'research-2',
-    title: '[Research Area 2]',
+    id: 'vulnerability-research',
+    title: 'Vulnerability Research',
     summary:
-      '[Concise description placeholder outlining methods, themes, or exploration goals for this area.]',
-    tags: ['[Topic Tag 1]', '[Topic Tag 2]'],
+      'Investigating security weaknesses, understanding their root causes, validating potential vulnerabilities, and studying responsible disclosure.',
+    tags: ['Vulnerability Analysis', 'Bug Bounty', 'Responsible Disclosure'],
   },
   {
-    id: 'research-3',
-    title: '[Research Area 3]',
+    id: 'offensive-security',
+    title: 'Offensive Security',
     summary:
-      '[Concise description placeholder outlining key investigations or ongoing inquiries.]',
-    tags: ['[Topic Tag 1]', '[Topic Tag 2]'],
+      'Studying offensive security methodologies through authorized reconnaissance, penetration testing, attack surface analysis, and controlled exploitation.',
+    tags: ['Reconnaissance', 'Penetration Testing', 'Security Testing'],
+  },
+  {
+    id: 'ai-security-research',
+    title: 'AI Security Research',
+    summary:
+      'Exploring security risks in LLM-powered applications and AI systems, including vulnerabilities introduced by prompts, integrations, and agent workflows.',
+    tags: ['LLM Security', 'Prompt Injection', 'AI Agent Security'],
   },
 ]
 
 export const SKILLS_PLACEHOLDER = [
   {
-    id: 'skills-1',
-    category: '[Skill Category 1]',
-    items: ['[Skill 1]', '[Skill 2]', '[Skill 3]', '[Skill 4]', '[Skill 5]'],
+    id: 'web-appsec',
+    category: 'Web & Application Security',
+    items: [
+      'Burp Suite',
+      'OWASP ZAP',
+      'OWASP Top 10',
+      'HTTP/HTTPS',
+      'API Security',
+      'SQL Injection',
+      'XSS',
+      'SSRF',
+      'IDOR',
+    ],
   },
   {
-    id: 'skills-2',
-    category: '[Skill Category 2]',
-    items: ['[Skill 1]', '[Skill 2]', '[Skill 3]', '[Skill 4]', '[Skill 5]'],
+    id: 'recon-enum',
+    category: 'Reconnaissance & Enumeration',
+    items: [
+      'Nmap',
+      'Subfinder',
+      'httpx',
+      'dnsx',
+      'WhatWeb',
+      'WHOIS',
+      'DNS Enumeration',
+      'OSINT',
+    ],
   },
   {
-    id: 'skills-3',
-    category: '[Skill Category 3]',
-    items: ['[Skill 1]', '[Skill 2]', '[Skill 3]', '[Skill 4]', '[Skill 5]'],
+    id: 'pentesting',
+    category: 'Penetration Testing & Tools',
+    items: [
+      'Kali Linux',
+      'Metasploit Framework',
+      'Gobuster',
+      'Hydra',
+      'PortSwigger Web Security Academy',
+      'TryHackMe',
+    ],
+  },
+  {
+    id: 'programming',
+    category: 'Programming & Scripting',
+    items: ['Python', 'Java', 'JavaScript', 'Bash', 'SQL', 'HTML', 'CSS'],
+  },
+  {
+    id: 'dev-env',
+    category: 'Development & Platforms',
+    items: [
+      'Linux',
+      'Git',
+      'GitHub',
+      'Docker',
+      'MySQL',
+      'Spring Boot',
+      'React',
+    ],
   },
 ]

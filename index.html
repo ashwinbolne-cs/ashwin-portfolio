@@ -3,19 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07080d" />
-    <title>[Your Name] — Portfolio</title>
+    <meta name="theme-color" content="#0c0f0e" />
+    <script>
+      ;(() => {
+        try {
+          const saved = window.localStorage.getItem('portfolio-theme')
+          const prefersLight = window.matchMedia(
+            '(prefers-color-scheme: light)',
+          ).matches
+          const theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : prefersLight
+                ? 'light'
+                : 'dark'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+          const meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) {
+            meta.setAttribute(
+              'content',
+              theme === 'light' ? '#f5f7f6' : '#0c0f0e',
+            )
+          }
+        } catch {
+          document.documentElement.dataset.theme = 'dark'
+          document.documentElement.style.colorScheme = 'dark'
+        }
+      })()
+    </script>
+    <title>Ashwin Bolne | Cybersecurity Researcher</title>
     <meta
       name="description"
-      content="[Portfolio summary placeholder describing background, focus areas, projects, and contact details.]"
+      content="Cybersecurity researcher focused on application security, ethical hacking, vulnerability research, bug bounty hunting and security analysis."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="[Your Name] — Portfolio" />
+    <meta property="og:site_name" content="Ashwin Bolne" />
+    <meta property="og:title" content="Ashwin Bolne | Cybersecurity Researcher" />
     <meta
       property="og:description"
-      content="[Portfolio summary placeholder describing background, focus areas, projects, and contact details.]"
+      content="Cybersecurity researcher focused on application security, ethical hacking, vulnerability research, bug bounty hunting and security analysis."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Ashwin Bolne | Cybersecurity Researcher" />
+    <meta
+      name="twitter:description"
+      content="Cybersecurity researcher focused on application security, ethical hacking, vulnerability research, bug bounty hunting and security analysis."
     />
   </head>
   <body>

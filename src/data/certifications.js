@@ -1,41 +1,61 @@
 /**
- * Centralized certifications and credentials catalog.
+ * Centralized certifications and security training catalog.
  *
  * Each entry supports:
  * - id: string (unique identifier)
- * - name: string (certification name)
- * - issuer: string (issuing organization)
- * - issueDate: string
+ * - kind: 'certification' | 'training'
+ * - icon: 'award' | 'shield' | 'terminal'
+ * - name: string (credential or training platform name)
+ * - provider?: string | null (issuing or authoring organization)
+ * - platform?: string | null (delivery platform, when distinct from provider)
+ * - type: string (credential or training category)
+ * - status: 'Completed' | 'Learning' | string
+ * - issueDate?: string | null (optional)
  * - expiryDate?: string | null (optional)
  * - credentialId?: string | null (optional)
  * - credentialUrl?: string | null (optional; null when unpublished)
  */
 export const CERTIFICATIONS = [
   {
-    id: 'cert-1',
-    name: '[Certification Name 1]',
-    issuer: '[Issuing Organization Placeholder]',
-    issueDate: '[Issue Date Placeholder]',
+    id: 'google-cybersecurity',
+    kind: 'certification',
+    icon: 'award',
+    name: 'Google Cybersecurity Professional Certificate',
+    provider: 'Google',
+    platform: 'Coursera',
+    type: 'Professional Certificate',
+    status: 'Completed',
+    issueDate: null,
     expiryDate: null,
-    credentialId: '[Credential ID Placeholder]',
+    credentialId: null,
     credentialUrl: null,
   },
   {
-    id: 'cert-2',
-    name: '[Certification Name 2]',
-    issuer: '[Issuing Organization Placeholder]',
-    issueDate: '[Issue Date Placeholder]',
+    id: 'portswigger-wsa',
+    kind: 'training',
+    icon: 'shield',
+    name: 'PortSwigger Web Security Academy',
+    provider: 'PortSwigger',
+    platform: null,
+    type: 'Practical Security Training',
+    status: 'Learning',
+    issueDate: null,
     expiryDate: null,
-    credentialId: '[Credential ID Placeholder]',
+    credentialId: null,
     credentialUrl: null,
   },
   {
-    id: 'cert-3',
-    name: '[Certification Name 3]',
-    issuer: '[Issuing Organization Placeholder]',
-    issueDate: '[Issue Date Placeholder]',
+    id: 'tryhackme',
+    kind: 'training',
+    icon: 'terminal',
+    name: 'TryHackMe',
+    provider: null,
+    platform: null,
+    type: 'Hands-on Cybersecurity Training',
+    status: 'Learning',
+    issueDate: null,
     expiryDate: null,
-    credentialId: '[Credential ID Placeholder]',
+    credentialId: null,
     credentialUrl: null,
   },
 ]
