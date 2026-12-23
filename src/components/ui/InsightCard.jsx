@@ -3,6 +3,15 @@ import { m, useReducedMotion } from 'motion/react'
 import { formatInsightDate } from '../../lib/insights'
 import { MOTION_DURATION, MOTION_EASE } from '../../lib/motion'
 
+const CATEGORY_BADGE_STYLES = {
+  'Technical Articles':
+    'border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright',
+  'Security Research':
+    'border-cyan-400/35 bg-cyan-400/10 text-cyan-300',
+  'Lab Writeups':
+    'border-edge-violet bg-accent-teal-soft text-accent-teal-bright',
+}
+
 /**
  * Article summary card displayed on the Insights listing page.
  */
@@ -17,6 +26,10 @@ export default function InsightCard({ article, onNavigate }) {
 
   const href = `/insights/${encodeURIComponent(article.slug)}`
   const formattedDate = formatInsightDate(article.date)
+  const isResearch = article.category === 'Security Research'
+  const badgeClass =
+    CATEGORY_BADGE_STYLES[article.category] ??
+    'border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright'
 
   const handleClick = (event) => {
     if (
@@ -36,10 +49,16 @@ export default function InsightCard({ article, onNavigate }) {
   return (
     <m.article
       whileHover={cardHover}
-      className="surface-card group flex h-full w-full flex-col p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-edge-accent hover:shadow-glow-blue"
+      className={`holo-panel group flex h-full w-full flex-col p-6 ${
+        isResearch ? 'holo-panel-accent' : ''
+      }`}
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-pill border border-edge-accent bg-accent-emerald-soft px-2.5 py-0.5 font-mono text-xs text-accent-emerald-bright">
+      <span aria-hidden="true" className="holo-scan-overlay" />
+
+      <div className="relative mb-4 flex flex-wrap items-center justify-between gap-2">
+        <span
+          className={`rounded-pill border px-2.5 py-0.5 font-mono text-[11px] font-medium ${badgeClass}`}
+        >
           {article.category}
         </span>
 
@@ -54,7 +73,7 @@ export default function InsightCard({ article, onNavigate }) {
         )}
       </div>
 
-      <h2 className="mb-2.5 text-left text-[1.125rem] leading-snug font-semibold text-ink-primary transition-colors duration-200 group-hover:text-accent-emerald-bright">
+      <h2 className="relative mb-2.5 text-left font-display text-[1.1875rem] leading-snug font-semibold tracking-tight text-ink-primary transition-colors duration-200 group-hover:text-accent-emerald-bright">
         <a
           href={href}
           onClick={handleClick}
@@ -65,18 +84,18 @@ export default function InsightCard({ article, onNavigate }) {
       </h2>
 
       {article.description && (
-        <p className="text-left text-[0.875rem] leading-[1.65] text-ink-secondary">
+        <p className="relative text-left text-[0.875rem] leading-[1.68] text-ink-secondary">
           {article.description}
         </p>
       )}
 
-      <div className="mt-auto pt-5">
+      <div className="relative mt-auto pt-5">
         <div className="border-t border-edge-subtle pt-4">
           <a
             href={href}
             onClick={handleClick}
             aria-label={`Read article: ${article.title}`}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-emerald-bright transition-colors duration-200 hover:text-ink-primary"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-emerald-bright transition-colors duration-200 hover:text-ink-primary"
           >
             <span>Read article</span>
             <ArrowRight

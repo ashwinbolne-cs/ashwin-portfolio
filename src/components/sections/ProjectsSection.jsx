@@ -88,9 +88,9 @@ export default function ProjectsSection() {
               immediate={hasFiltered}
               className="grid items-stretch gap-6 md:grid-cols-2"
             >
-              {filteredProjects.map((project) => (
+              {filteredProjects.map((project, index) => (
                 <StaggerItem key={project.id} className="flex h-full">
-                  <ProjectCard project={project} />
+                  <ProjectCard project={project} index={index} />
                 </StaggerItem>
               ))}
             </StaggerGroup>
