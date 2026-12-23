@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   AlertCircle,
   CheckCircle2,
@@ -9,7 +9,7 @@ import {
   MapPin,
   Send,
 } from 'lucide-react'
-import { m, useReducedMotion } from 'motion/react'
+import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import {
   CONTACT,
   CONTACT_FORM,
@@ -24,11 +24,13 @@ import { Reveal, StaggerGroup, StaggerItem } from '../ui/Reveal'
 import Section from '../ui/Section'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const SUCCESS_DISPLAY_MS = 5000
 
 const INITIAL_FORM_VALUES = {
   name: '',
   email: '',
   message: '',
+  _honey: '',
 }
 
 function cleanString(value) {
@@ -119,6 +121,16 @@ export default function ContactSection() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState({ type: 'idle', message: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showSuccess, setShowSuccess] = useState(false)
+  const successTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (successTimerRef.current) {
+        window.clearTimeout(successTimerRef.current)
+      }
+    }
+  }, [])
 
   const fieldRefs = useRef({
     name: null,
@@ -131,10 +143,12 @@ export default function ContactSection() {
     cleanString(CONTACT.email?.href) ||
     (emailValue ? `mailto:${emailValue}` : '')
   const emailPlaceholder =
-    cleanString(CONTACT.email?.placeholder) || 'Email address coming soon'
+    cleanString(CONTACT.email?.placeholder) || 'Not listed publicly'
   const location = cleanString(CONTACT.location)
   const formEndpoint = cleanString(CONTACT_FORM.endpoint)
-  const profileLinks = CONTACT_SOCIAL_LINKS
+  const profileLinks = CONTACT_SOCIAL_LINKS.filter((item) =>
+    Boolean(cleanString(item.url)),
+  )
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -153,6 +167,13 @@ export default function ContactSection() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+
+    if (isSubmitting) return
+
+    // Honeypot spam check: silently ignore automated submissions
+    if (cleanString(values._honey)) {
+      return
+    }
 
     const validationErrors = validateForm(values)
     if (Object.keys(validationErrors).length > 0) {
@@ -175,15 +196,21 @@ export default function ContactSection() {
 
     if (!formEndpoint) {
       setStatus({
-        type: 'info',
+        type: 'error',
         message:
-          'Message validated, but form submission is not configured yet. Please connect an email service or reach out via GitHub in the meantime.',
+          emailHref && emailValue
+            ? `Form submission is not configured. Please email me directly at ${emailValue}.`
+            : 'Form submission is not configured. Please reach out via GitHub in the meantime.',
       })
       return
     }
 
     setIsSubmitting(true)
     setStatus({ type: 'idle', message: '' })
+
+    const trimmedName = cleanString(values.name)
+    const trimmedEmail = cleanString(values.email)
+    const trimmedMessage = cleanString(values.message)
 
     try {
       const response = await fetch(formEndpoint, {
@@ -193,27 +220,54 @@ export default function ContactSection() {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          name: cleanString(values.name),
-          email: cleanString(values.email),
-          message: cleanString(values.message),
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          _replyto: trimmedEmail,
+          _subject: CONTACT_FORM.subject || 'New Portfolio Contact Message',
+          _honey: values._honey,
         }),
       })
 
-      if (!response.ok) {
-        throw new Error(`Request failed with status ${response.status}`)
+      let result = null
+      try {
+        result = await response.json()
+      } catch {
+        result = null
       }
 
-      setValues(INITIAL_FORM_VALUES)
-      setStatus({
-        type: 'success',
-        message: 'Your message has been sent. Thank you for reaching out.',
-      })
+      const confirmedSuccess =
+        response.ok &&
+        (result?.success === true || result?.success === 'true')
+
+      if (!confirmedSuccess) {
+        const serverMessage =
+          typeof result?.message === 'string' ? result.message.trim() : ''
+        throw new Error(
+          serverMessage || `Request failed with status ${response.status}`,
+        )
+      }
+
+      setStatus({ type: 'idle', message: '' })
+      setErrors({})
+      setShowSuccess(true)
+
+      if (successTimerRef.current) {
+        window.clearTimeout(successTimerRef.current)
+      }
+      successTimerRef.current = window.setTimeout(() => {
+        setShowSuccess(false)
+        setValues(INITIAL_FORM_VALUES)
+        setErrors({})
+        setStatus({ type: 'idle', message: '' })
+        successTimerRef.current = null
+      }, SUCCESS_DISPLAY_MS)
     } catch {
       setStatus({
         type: 'error',
         message:
           emailHref && emailValue
-            ? `Unable to send your message right now. You can email me directly at ${emailValue}.`
+            ? `Unable to send your message right now. Please try again later or email me directly at ${emailValue}.`
             : 'Unable to send your message right now. Please try again later or reach out via GitHub.',
       })
     } finally {
@@ -232,7 +286,7 @@ export default function ContactSection() {
   return (
     <Section
       id="contact"
-      eyebrow="07 / Contact"
+      eyebrow="05 / Contact"
       title="Contact"
       description="Open to meaningful conversations, cybersecurity collaborations, research opportunities, and professional connections."
     >
@@ -298,34 +352,22 @@ export default function ContactSection() {
                     const url = cleanString(item.url)
                     const key = item.id || item.label || index
 
-                    if (url) {
-                      return (
-                        <a
-                          key={key}
-                          href={url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${item.label} (opens in a new tab)`}
-                          className="group/link inline-flex items-center gap-2 rounded-md border border-edge-default bg-canvas-subtle px-3 py-2 text-xs font-medium text-ink-secondary transition-[border-color,background-color,color,transform] duration-200 hover:border-edge-accent hover:bg-accent-emerald-soft hover:text-ink-primary motion-safe:hover:-translate-y-0.5"
-                        >
-                          <SocialIcon id={item.id} />
-                          <span>{item.label}</span>
-                          <ExternalLink
-                            className="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-accent-emerald-bright"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      )
-                    }
-
                     return (
-                      <span
+                      <a
                         key={key}
-                        className="inline-flex items-center gap-2 rounded-md border border-dashed border-edge-default bg-canvas-subtle px-3 py-2 text-xs font-medium text-ink-muted"
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${item.label} (opens in a new tab)`}
+                        className="group/link inline-flex items-center gap-2 rounded-md border border-edge-default bg-canvas-subtle px-3 py-2 text-xs font-medium text-ink-secondary transition-[border-color,background-color,color,transform] duration-200 hover:border-edge-accent hover:bg-accent-emerald-soft hover:text-ink-primary motion-safe:hover:-translate-y-0.5"
                       >
                         <SocialIcon id={item.id} />
-                        <span>{item.placeholder || item.label}</span>
-                      </span>
+                        <span>{item.label}</span>
+                        <ExternalLink
+                          className="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-accent-emerald-bright"
+                          aria-hidden="true"
+                        />
+                      </a>
                     )
                   })}
                 </div>
@@ -335,12 +377,71 @@ export default function ContactSection() {
         </StaggerGroup>
 
         <Reveal delay={0.12} className="lg:col-span-7">
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            aria-busy={isSubmitting}
-            className="surface-card space-y-4 p-6 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-edge-accent"
-          >
+          <div className="surface-card p-6 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-edge-accent">
+            <AnimatePresence mode="wait" initial={false}>
+              {showSuccess ? (
+                <m.div
+                  key="contact-success"
+                  role="status"
+                  aria-live="polite"
+                  initial={
+                    prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -6 }
+                  }
+                  transition={{
+                    duration: MOTION_DURATION.base,
+                    ease: MOTION_EASE,
+                  }}
+                  className="flex min-h-[308px] flex-col items-center justify-center text-center"
+                >
+                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright shadow-glow-blue">
+                    <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-lg font-semibold tracking-tight text-ink-primary">
+                    Message sent successfully!
+                  </h3>
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-secondary">
+                    Thank you for reaching out. I&apos;ll get back to you soon.
+                  </p>
+                </m.div>
+              ) : (
+                <m.form
+                  key="contact-form"
+                  onSubmit={handleSubmit}
+                  noValidate
+                  aria-busy={isSubmitting}
+                  initial={
+                    prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -6 }
+                  }
+                  transition={{
+                    duration: MOTION_DURATION.fast,
+                    ease: MOTION_EASE,
+                  }}
+                  className="space-y-4"
+                >
+            {/* FormSubmit honeypot spam trap */}
+            <input
+              type="text"
+              name="_honey"
+              value={values._honey}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <label
@@ -514,9 +615,7 @@ export default function ContactSection() {
 
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-ink-muted">
-                {formEndpoint
-                  ? 'All fields are required.'
-                  : 'Form backend pending configuration.'}
+                All fields are required.
               </p>
 
               <m.button
@@ -544,7 +643,10 @@ export default function ContactSection() {
                 )}
               </m.button>
             </div>
-          </form>
+          </m.form>
+              )}
+            </AnimatePresence>
+          </div>
         </Reveal>
       </div>
     </Section>

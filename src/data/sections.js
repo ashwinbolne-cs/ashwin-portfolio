@@ -1,80 +1,76 @@
 export const HEADER_NAV_ITEMS = [
   { id: 'hero', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'research', label: 'Research' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'insights', label: 'Insights', href: '/insights' },
   { id: 'experience', label: 'Experience' },
-  { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export const NAV_ITEMS = [
   { id: 'about', label: 'About' },
-  { id: 'research', label: 'Research Areas' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'insights', label: 'Insights', href: '/insights' },
   { id: 'experience', label: 'Experience' },
-  { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export const ABOUT_PLACEHOLDER = {
   paragraphs: [
-    "I'm an engineer focused on understanding how modern applications and digital systems work, where they fail, and how they can be secured. My interests include application security, vulnerability research, bug bounty hunting, penetration testing, and AI security.",
-    'I take a hands-on approach to learning security through technical exploration, application analysis, controlled testing environments, and vulnerability research. My goal is to deepen my technical expertise and contribute to building more secure and resilient digital systems.',
+    "I'm a cybersecurity researcher focused on understanding how modern applications work, where they break, and how weaknesses can be addressed. My interests span application security, vulnerability research, bug bounty hunting, penetration testing, and AI security.",
+    'I learn best through hands-on practice—exploring systems technically, analysing applications, and testing ideas in controlled lab environments. My aim is to steadily deepen my technical expertise and contribute to safer, more resilient software.',
   ],
   details: [
-    { label: 'Location', value: 'Maharashtra, India' },
     {
-      label: 'Current Focus',
-      value: 'Application Security & Vulnerability Research',
+      label: 'Achievement',
+      value: '[Achievement Placeholder — Add verified achievement here]',
     },
     {
-      label: 'Security Interests',
-      value: 'Bug Bounty · Penetration Testing · AI Security',
+      label: 'Education',
+      value: 'B.Tech in Computer Science and Engineering',
+      institution: 'Government College of Engineering, Amravati',
+      duration: '2019–2023',
+    },
+    { label: 'Location', value: 'Maharashtra, India' },
+  ],
+  interests: [
+    {
+      id: 'ai-security',
+      title: 'AI Security',
+      summary:
+        'Risks in LLM applications, prompt injection, and agent workflows.',
+      tags: ['LLM Security', 'Prompt Injection'],
+    },
+    {
+      id: 'appsec',
+      title: 'Application Security',
+      summary: 'Web and API flaws, OWASP Top 10 patterns, and secure design.',
+      tags: ['OWASP Top 10', 'API Security'],
+    },
+    {
+      id: 'vulnerability-research',
+      title: 'Vulnerability Research',
+      summary:
+        'Root-cause analysis, flaw validation, and responsible disclosure.',
+      tags: ['Vulnerability Analysis', 'Responsible Disclosure'],
+    },
+    {
+      id: 'offensive-security',
+      title: 'Offensive Security',
+      summary:
+        'Authorized reconnaissance, attack surface mapping, and controlled testing.',
+      tags: ['Reconnaissance', 'Penetration Testing'],
     },
   ],
 }
-
-export const RESEARCH_AREAS_PLACEHOLDER = [
-  {
-    id: 'appsec-research',
-    title: 'Application Security Research',
-    summary:
-      'Exploring web application and API vulnerabilities, analysing security flaws, and understanding how weaknesses affect application security.',
-    tags: ['OWASP Top 10', 'API Security', 'Web Vulnerabilities'],
-  },
-  {
-    id: 'vulnerability-research',
-    title: 'Vulnerability Research',
-    summary:
-      'Investigating security weaknesses, understanding their root causes, validating potential vulnerabilities, and studying responsible disclosure.',
-    tags: ['Vulnerability Analysis', 'Bug Bounty', 'Responsible Disclosure'],
-  },
-  {
-    id: 'offensive-security',
-    title: 'Offensive Security',
-    summary:
-      'Studying offensive security methodologies through authorized reconnaissance, penetration testing, attack surface analysis, and controlled exploitation.',
-    tags: ['Reconnaissance', 'Penetration Testing', 'Security Testing'],
-  },
-  {
-    id: 'ai-security-research',
-    title: 'AI Security Research',
-    summary:
-      'Exploring security risks in LLM-powered applications and AI systems, including vulnerabilities introduced by prompts, integrations, and agent workflows.',
-    tags: ['LLM Security', 'Prompt Injection', 'AI Agent Security'],
-  },
-]
 
 export const SKILLS_PLACEHOLDER = [
   {
     id: 'web-appsec',
     category: 'Web & Application Security',
     items: [
-      'Burp Suite',
-      'OWASP ZAP',
       'OWASP Top 10',
       'HTTP/HTTPS',
       'API Security',
@@ -100,20 +96,20 @@ export const SKILLS_PLACEHOLDER = [
   },
   {
     id: 'pentesting',
-    category: 'Penetration Testing & Tools',
+    category: 'Security & Testing Tools',
     items: [
+      'Burp Suite',
+      'OWASP ZAP',
       'Kali Linux',
       'Metasploit Framework',
       'Gobuster',
       'Hydra',
-      'PortSwigger Web Security Academy',
-      'TryHackMe',
     ],
   },
   {
     id: 'programming',
     category: 'Programming & Scripting',
-    items: ['Python', 'Java', 'JavaScript', 'Bash', 'SQL', 'HTML', 'CSS'],
+    items: ['Python', 'Bash', 'JavaScript', 'Java', 'HTML', 'CSS'],
   },
   {
     id: 'dev-env',
@@ -123,9 +119,23 @@ export const SKILLS_PLACEHOLDER = [
       'Git',
       'GitHub',
       'Docker',
-      'MySQL',
+      'SQL / MySQL',
       'Spring Boot',
       'React',
+    ],
+  },
+  {
+    id: 'ai-llm-security',
+    category: 'AI & LLM Security',
+    items: [
+      'LLM Security',
+      'Prompt Injection',
+      'Jailbreak Testing',
+      'RAG Security',
+      'AI Agent Security',
+      'Insecure Output Handling',
+      'Sensitive Information Disclosure',
+      'Excessive Agency',
     ],
   },
 ]

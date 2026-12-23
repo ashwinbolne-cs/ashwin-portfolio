@@ -12,7 +12,7 @@ export const FOOTER = {
   navigationLinks: NAV_ITEMS.map((item) => ({
     id: item.id,
     label: item.label,
-    href: `#${item.id}`,
+    href: item.href ?? `#${item.id}`,
   })),
   socialLinks: CONTACT_SOCIAL_LINKS,
   backToTopLabel: 'Back to Top',

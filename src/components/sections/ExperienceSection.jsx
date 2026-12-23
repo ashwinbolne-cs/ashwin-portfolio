@@ -10,7 +10,7 @@ export default function ExperienceSection() {
   return (
     <Section
       id="experience"
-      eyebrow="05 / Experience"
+      eyebrow="04 / Experience"
       title="Experience"
       description="Professional experience and independent security research, reflecting my journey across software engineering and cybersecurity."
     >

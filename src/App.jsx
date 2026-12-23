@@ -1,17 +1,22 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 import Footer from './components/layout/Footer'
 import Navbar from './components/layout/Navbar'
 import AboutSection from './components/sections/AboutSection'
-import CertificationsSection from './components/sections/CertificationsSection'
 import ContactSection from './components/sections/ContactSection'
 import ExperienceSection from './components/sections/ExperienceSection'
 import HeroSection from './components/sections/HeroSection'
 import ProjectsSection from './components/sections/ProjectsSection'
-import ResearchAreasSection from './components/sections/ResearchAreasSection'
 import SkillsSection from './components/sections/SkillsSection'
+import { useRoute } from './hooks/useRoute'
+
+const InsightsPage = lazy(() => import('./components/pages/InsightsPage'))
+const InsightArticlePage = lazy(
+  () => import('./components/pages/InsightArticlePage'),
+)
 
 function App() {
+  const { route, navigate } = useRoute()
   // Touch-device tap-to-lift support across all portfolio cards without
   // altering desktop hover behaviour. Tapping another card moves the active state.
   useEffect(() => {
@@ -61,20 +66,42 @@ function App() {
             Skip to main content
           </a>
 
-          <Navbar />
+          <Navbar currentRoute={route} onNavigate={navigate} />
 
           <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-            <HeroSection />
-            <AboutSection />
-            <ResearchAreasSection />
-            <SkillsSection />
-            <ProjectsSection />
-            <ExperienceSection />
-            <CertificationsSection />
-            <ContactSection />
+            {route.name === 'insights' ? (
+              <Suspense
+                fallback={
+                  <div className="container-shell py-20 text-sm text-ink-muted">
+                    Loading insights...
+                  </div>
+                }
+              >
+                <InsightsPage onNavigate={navigate} />
+              </Suspense>
+            ) : route.name === 'article' ? (
+              <Suspense
+                fallback={
+                  <div className="container-shell py-20 text-sm text-ink-muted">
+                    Loading article...
+                  </div>
+                }
+              >
+                <InsightArticlePage slug={route.slug} onNavigate={navigate} />
+              </Suspense>
+            ) : (
+              <>
+                <HeroSection />
+                <AboutSection />
+                <SkillsSection />
+                <ProjectsSection />
+                <ExperienceSection />
+                <ContactSection />
+              </>
+            )}
           </main>
 
-          <Footer />
+          <Footer currentRoute={route} onNavigate={navigate} />
         </div>
       </LazyMotion>
     </MotionConfig>

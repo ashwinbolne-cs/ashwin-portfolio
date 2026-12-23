@@ -39,7 +39,7 @@ export default function ProjectsSection() {
   return (
     <Section
       id="projects"
-      eyebrow="04 / Projects"
+      eyebrow="03 / Projects"
       title="Projects"
       description="Building practical security tools and research projects to investigate vulnerabilities, strengthen digital systems, and explore emerging security challenges."
     >
@@ -86,10 +86,10 @@ export default function ProjectsSection() {
           {filteredProjects.length > 0 ? (
             <StaggerGroup
               immediate={hasFiltered}
-              className="grid gap-6 md:grid-cols-2"
+              className="grid items-stretch gap-6 md:grid-cols-2"
             >
               {filteredProjects.map((project) => (
-                <StaggerItem key={project.id} className="flex">
+                <StaggerItem key={project.id} className="flex h-full">
                   <ProjectCard project={project} />
                 </StaggerItem>
               ))}

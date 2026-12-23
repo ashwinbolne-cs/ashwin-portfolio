@@ -11,21 +11,13 @@ import {
 } from '../../lib/motion'
 import ThemeToggle from '../ui/ThemeToggle'
 
-const NAV_LABEL_OVERRIDES = {
-  research: 'Research Areas',
-  certifications: 'Certifications & Training',
-}
-
-const NAV_LINKS = HEADER_NAV_ITEMS.map((item) => ({
-  ...item,
-  label: NAV_LABEL_OVERRIDES[item.id] ?? item.label,
-}))
+const NAV_LINKS = HEADER_NAV_ITEMS
 
 /**
  * Responsive sticky navigation bar featuring the Ashwin Bolne wordmark,
  * scroll-aware active indicators, dark/light theme toggle, and accessible drawer.
  */
-export default function Navbar() {
+export default function Navbar({ currentRoute, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeId, setActiveId] = useState('hero')
   const [isScrolled, setIsScrolled] = useState(false)
@@ -35,8 +27,35 @@ export default function Navbar() {
   const toggleMotion = getInteractiveMotion(prefersReducedMotion, 0)
   const { theme, toggleTheme } = useTheme()
 
-  const handleLinkClick = (id) => {
-    setActiveId(id)
+  const isOnInsightsRoute =
+    currentRoute?.name === 'insights' || currentRoute?.name === 'article'
+  const effectiveActiveId = isOnInsightsRoute ? 'insights' : activeId
+
+  const handleLinkClick = (event, item) => {
+    const isModifiedClick =
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+
+    if (item.href && onNavigate && !isModifiedClick) {
+      event.preventDefault()
+      setMobileOpen(false)
+      onNavigate(item.href)
+      return
+    }
+
+    if (isOnInsightsRoute && onNavigate && !isModifiedClick) {
+      event.preventDefault()
+      setActiveId(item.id)
+      setMobileOpen(false)
+      onNavigate('/', { hash: item.id === 'hero' ? '' : item.id })
+      return
+    }
+
+    setActiveId(item.id)
     setMobileOpen(false)
   }
 
@@ -48,21 +67,25 @@ export default function Navbar() {
       const scrollY = window.scrollY
       setIsScrolled(scrollY > 12)
 
+      if (isOnInsightsRoute) return
+
       const headerHeight = headerRef.current?.offsetHeight ?? 64
       const readingLine = headerHeight + 96
       const nearBottom =
         window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40
 
+      const sectionLinks = NAV_LINKS.filter((item) => !item.href)
+
       if (nearBottom) {
-        const lastId = NAV_LINKS[NAV_LINKS.length - 1]?.id
+        const lastId = sectionLinks[sectionLinks.length - 1]?.id
         if (lastId) {
           setActiveId((prev) => (prev === lastId ? prev : lastId))
         }
         return
       }
 
-      let currentId = NAV_LINKS[0]?.id ?? 'hero'
-      for (const item of NAV_LINKS) {
+      let currentId = sectionLinks[0]?.id ?? 'hero'
+      for (const item of sectionLinks) {
         const section = document.getElementById(item.id)
         if (!section) continue
         if (section.getBoundingClientRect().top <= readingLine) {
@@ -92,7 +115,7 @@ export default function Navbar() {
         window.cancelAnimationFrame(rafId)
       }
     }
-  }, [])
+  }, [isOnInsightsRoute])
 
   useEffect(() => {
     if (!mobileOpen) return undefined
@@ -144,11 +167,11 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary navigation"
-        className="container-shell flex h-16 items-center justify-between gap-4"
+        className="container-shell flex h-16 items-center justify-between gap-6"
       >
         <a
-          href="#hero"
-          onClick={() => handleLinkClick('hero')}
+          href={isOnInsightsRoute ? '/' : '#hero'}
+          onClick={(event) => handleLinkClick(event, { id: 'hero' })}
           className="group inline-flex shrink-0 items-center gap-2.5 font-display text-sm font-semibold tracking-tight whitespace-nowrap text-ink-primary transition-colors duration-200 hover:text-accent-emerald-bright sm:text-base"
         >
           <svg
@@ -171,26 +194,30 @@ export default function Navbar() {
         </a>
 
         {/* Desktop navigation + theme toggle */}
-        <div className="hidden items-center gap-2 xl:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <ul className="flex items-center gap-0.5">
             {NAV_LINKS.map((item) => {
-              const isActive = activeId === item.id
+              const isActive = effectiveActiveId === item.id
+              const linkHref =
+                item.href ?? (isOnInsightsRoute ? `/#${item.id}` : `#${item.id}`)
               return (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
-                    onClick={() => handleLinkClick(item.id)}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={`group relative inline-flex items-center rounded-md px-2.5 py-2 text-[0.875rem] font-medium whitespace-nowrap transition-colors duration-200 ${
+                    href={linkHref}
+                    onClick={(event) => handleLinkClick(event, item)}
+                    aria-current={
+                      isActive ? (item.href ? 'page' : 'location') : undefined
+                    }
+                    className={`group relative inline-flex items-center rounded-md px-2 py-2 text-[0.875rem] leading-none font-medium tracking-[0.005em] whitespace-nowrap transition-colors duration-200 ${
                       isActive
                         ? 'text-ink-primary'
-                        : 'text-ink-secondary hover:bg-accent-emerald-soft/60 hover:text-accent-emerald-bright'
+                        : 'text-ink-primary/75 hover:bg-accent-emerald-soft/60 hover:text-accent-emerald-bright'
                     }`}
                   >
                     <span>{item.label}</span>
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute inset-x-2.5 bottom-1 h-px origin-left bg-linear-to-r from-accent-emerald-bright to-accent-teal-bright transition-transform duration-200 ease-out ${
+                      className={`pointer-events-none absolute inset-x-2 bottom-0.5 h-[2px] origin-left rounded-full bg-linear-to-r from-accent-emerald-bright to-accent-teal-bright transition-transform duration-200 ease-out ${
                         isActive
                           ? 'scale-x-100'
                           : 'scale-x-0 group-hover:scale-x-100'
@@ -204,7 +231,7 @@ export default function Navbar() {
 
           <span
             aria-hidden="true"
-            className="mx-1 h-5 w-px bg-edge-default"
+            className="h-5 w-px bg-edge-default"
           />
 
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
@@ -255,7 +282,10 @@ export default function Navbar() {
             <nav aria-label="Mobile navigation">
               <ul className="container-shell flex flex-col gap-1 py-4">
                 {NAV_LINKS.map((item, index) => {
-                  const isActive = activeId === item.id
+                  const isActive = effectiveActiveId === item.id
+                  const linkHref =
+                    item.href ??
+                    (isOnInsightsRoute ? `/#${item.id}` : `#${item.id}`)
                   return (
                     <m.li
                       key={item.id}
@@ -272,13 +302,19 @@ export default function Navbar() {
                       }}
                     >
                       <a
-                        href={`#${item.id}`}
-                        onClick={() => handleLinkClick(item.id)}
-                        aria-current={isActive ? 'location' : undefined}
-                        className={`flex items-center justify-between gap-3 rounded-md px-3 py-2.5 text-[0.9375rem] font-medium transition-colors duration-200 ${
+                        href={linkHref}
+                        onClick={(event) => handleLinkClick(event, item)}
+                        aria-current={
+                          isActive
+                            ? item.href
+                              ? 'page'
+                              : 'location'
+                            : undefined
+                        }
+                        className={`flex items-center justify-between gap-3 rounded-md px-3.5 py-2.5 text-[0.9375rem] font-medium transition-colors duration-200 ${
                           isActive
                             ? 'bg-surface-elevated text-ink-primary'
-                            : 'text-ink-secondary hover:bg-accent-emerald-soft/60 hover:text-accent-emerald-bright'
+                            : 'text-ink-primary/80 hover:bg-accent-emerald-soft/60 hover:text-accent-emerald-bright'
                         }`}
                       >
                         <span>{item.label}</span>
