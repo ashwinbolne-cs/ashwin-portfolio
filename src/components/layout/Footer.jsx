@@ -89,14 +89,22 @@ export default function Footer({ currentRoute, onNavigate }) {
   }
 
   return (
-    <footer className="mt-auto border-t border-edge-subtle bg-canvas-subtle/70">
+    <footer className="relative mt-auto border-t border-edge-accent/20 bg-canvas-subtle/85 backdrop-blur-md">
+      <span
+        aria-hidden="true"
+        className="holo-top-hairline pointer-events-none absolute inset-x-0 top-0 h-px opacity-80"
+      />
       <div className="container-shell grid gap-8 py-9 md:grid-cols-12 md:items-center md:gap-6">
         {/* Left: Brand & dynamic copyright */}
-        <div className="space-y-1 md:col-span-4">
-          <p className="font-display text-sm font-semibold tracking-tight text-ink-primary">
-            {FOOTER.brand}
+        <div className="space-y-1.5 md:col-span-4">
+          <p className="inline-flex items-center gap-2 font-display text-sm font-semibold tracking-tight text-ink-primary">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-accent-emerald-bright shadow-[0_0_8px_rgba(52,211,153,0.7)]"
+            />
+            <span>{FOOTER.brand}</span>
           </p>
-          <p className="text-xs leading-relaxed text-ink-muted">
+          <p className="font-mono text-[11px] leading-relaxed text-ink-muted">
             {FOOTER.copyright}
           </p>
         </div>
@@ -143,7 +151,7 @@ export default function Footer({ currentRoute, onNavigate }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${item.label} (opens in a new tab)`}
-                      className="group inline-flex items-center gap-1.5 text-xs text-ink-secondary transition-[color,transform] duration-200 hover:text-accent-emerald-bright focus-visible:text-accent-emerald-bright motion-safe:hover:-translate-y-px"
+                      className="group inline-flex items-center gap-1.5 rounded-md border border-edge-subtle bg-surface/60 px-2.5 py-1 text-xs text-ink-secondary transition-[border-color,background-color,color,transform] duration-200 hover:border-edge-accent hover:bg-accent-emerald-soft hover:text-accent-emerald-bright focus-visible:text-accent-emerald-bright motion-safe:hover:-translate-y-px"
                     >
                       <SocialIcon id={item.id} />
                       <span>{item.label}</span>

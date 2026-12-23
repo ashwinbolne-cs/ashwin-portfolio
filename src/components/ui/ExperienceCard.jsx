@@ -33,13 +33,14 @@ export default function ExperienceCard({ experience }) {
   return (
     <m.article
       whileHover={cardHover}
-      className={`surface-card group grid gap-4 p-5 transition-[border-color,box-shadow] duration-200 ease-out hover:border-edge-accent hover:shadow-glow-blue md:grid-cols-12 md:gap-6 md:p-6 ${
+      className={`holo-panel group grid gap-5 p-5 md:grid-cols-12 md:gap-6 md:p-6 ${
         isIndependent
-          ? 'border-l-2 border-l-accent-teal-bright/55'
+          ? 'border-l-2 border-l-accent-teal-bright/70'
           : 'border-l-2 border-l-accent-emerald-bright'
       }`}
     >
-      <div className="space-y-2.5 md:col-span-4">
+      <span aria-hidden="true" className="holo-scan-overlay" />
+      <div className="relative space-y-2.5 md:col-span-4">
         {dateRange && (
           <div
             className={`inline-flex items-center gap-2 font-mono text-xs ${

@@ -159,12 +159,18 @@ export default function Navbar({ currentRoute, onNavigate }) {
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
+      className={`sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-250 ${
         isScrolled
-          ? 'border-edge-default bg-surface-glass shadow-sm backdrop-blur-md'
-          : 'border-edge-subtle bg-canvas/75 backdrop-blur-sm'
+          ? 'border-edge-accent/30 bg-surface-glass shadow-[0_12px_36px_-18px_rgba(0,0,0,0.9)] backdrop-blur-xl'
+          : 'border-edge-subtle bg-canvas/75 backdrop-blur-md'
       }`}
     >
+      <span
+        aria-hidden="true"
+        className={`holo-top-hairline pointer-events-none absolute inset-x-0 top-0 h-px transition-opacity duration-300 ${
+          isScrolled ? 'opacity-100' : 'opacity-45'
+        }`}
+      />
       <nav
         aria-label="Primary navigation"
         className="container-shell flex h-16 items-center justify-between gap-6"
@@ -208,18 +214,18 @@ export default function Navbar({ currentRoute, onNavigate }) {
                     aria-current={
                       isActive ? (item.href ? 'page' : 'location') : undefined
                     }
-                    className={`group relative inline-flex items-center rounded-md px-2 py-2 text-[0.875rem] leading-none font-medium tracking-[0.005em] whitespace-nowrap transition-colors duration-200 ${
+                    className={`group relative inline-flex items-center rounded-md px-2.5 py-2 text-[0.875rem] leading-none font-medium tracking-[0.005em] whitespace-nowrap transition-[color,background-color] duration-200 ${
                       isActive
-                        ? 'text-ink-primary'
-                        : 'text-ink-primary/75 hover:bg-accent-emerald-soft/60 hover:text-accent-emerald-bright'
+                        ? 'bg-accent-emerald-soft/75 text-accent-emerald-bright'
+                        : 'text-ink-primary/75 hover:bg-accent-emerald-soft/50 hover:text-accent-emerald-bright'
                     }`}
                   >
                     <span>{item.label}</span>
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute inset-x-2 bottom-0.5 h-[2px] origin-left rounded-full bg-linear-to-r from-accent-emerald-bright to-accent-teal-bright transition-transform duration-200 ease-out ${
+                      className={`pointer-events-none absolute inset-x-2.5 bottom-0.5 h-[2px] origin-left rounded-full bg-linear-to-r from-accent-emerald-bright via-accent-teal-bright to-cyan-400 transition-transform duration-200 ease-out ${
                         isActive
-                          ? 'scale-x-100'
+                          ? 'scale-x-100 shadow-[0_0_8px_rgba(52,211,153,0.65)]'
                           : 'scale-x-0 group-hover:scale-x-100'
                       }`}
                     />
