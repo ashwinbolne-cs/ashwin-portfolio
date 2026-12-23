@@ -1,4 +1,4 @@
-import { Code2, Radar, Server, ShieldCheck, Terminal } from 'lucide-react'
+import { Code2, Cpu, Radar, Server, ShieldCheck, Terminal } from 'lucide-react'
 import { m, useReducedMotion } from 'motion/react'
 import { SKILLS_PLACEHOLDER } from '../../data/sections'
 import { MOTION_DURATION, MOTION_EASE } from '../../lib/motion'
@@ -11,11 +11,12 @@ const SKILL_ICONS = {
   pentesting: Terminal,
   programming: Code2,
   'dev-env': Server,
+  'ai-llm-security': Cpu,
 }
 
 /**
- * Skills section organized into five categorized groups of security tools,
- * languages, and development platforms.
+ * Skills section organized into six categorized groups of security concepts,
+ * tools, languages, and development platforms.
  */
 export default function SkillsSection() {
   const prefersReducedMotion = useReducedMotion()
@@ -29,24 +30,24 @@ export default function SkillsSection() {
   return (
     <Section
       id="skills"
-      eyebrow="03 / Skills"
+      eyebrow="02 / Skills"
       title="Skills"
       description="Technical skills, security tools and technologies I use to explore, analyse and assess modern digital systems."
     >
-      <StaggerGroup className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <StaggerGroup className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
         {SKILLS_PLACEHOLDER.map((group) => {
           const Icon = SKILL_ICONS[group.id] ?? ShieldCheck
           return (
-            <StaggerItem key={group.id} className="flex">
+            <StaggerItem key={group.id} className="flex h-full">
               <m.article
                 whileHover={cardHover}
-                className="surface-card group w-full space-y-4 p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-edge-accent hover:shadow-glow-blue"
+                className="surface-card group flex h-full w-full flex-col gap-4 p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-edge-accent hover:shadow-glow-blue"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-edge-accent bg-accent-blue-soft text-accent-blue-bright transition-[transform,border-color,box-shadow] duration-200 ease-out group-hover:border-edge-accent group-hover:shadow-glow-blue motion-safe:group-hover:scale-105">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <h3 className="text-base leading-snug font-semibold text-ink-primary">
+                  <h3 className="text-left text-base leading-snug font-semibold text-ink-primary">
                     {group.category}
                   </h3>
                 </div>

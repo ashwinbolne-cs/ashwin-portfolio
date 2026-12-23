@@ -49,10 +49,37 @@ function SocialIcon({ id }) {
  * Theme-aware three-part footer displaying brand identity and dynamic copyright,
  * section navigation and configured social links, and a smooth Back to Top control.
  */
-export default function Footer() {
+export default function Footer({ currentRoute, onNavigate }) {
   const prefersReducedMotion = useReducedMotion()
   const navigationLinks = FOOTER.navigationLinks ?? []
-  const socialLinks = FOOTER.socialLinks ?? []
+  const socialLinks = (FOOTER.socialLinks ?? []).filter(
+    (item) => typeof item.url === 'string' && item.url.trim().length > 0,
+  )
+  const isOnInsightsRoute =
+    currentRoute?.name === 'insights' || currentRoute?.name === 'article'
+
+  const handleNavClick = (event, item) => {
+    const isModifiedClick =
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+
+    if (!onNavigate || isModifiedClick) return
+
+    if (item.href.startsWith('/')) {
+      event.preventDefault()
+      onNavigate(item.href)
+      return
+    }
+
+    if (isOnInsightsRoute && item.href.startsWith('#')) {
+      event.preventDefault()
+      onNavigate('/', { hash: item.href.slice(1) })
+    }
+  }
 
   const handleBackToTop = () => {
     window.scrollTo({
@@ -81,15 +108,22 @@ export default function Footer() {
               aria-label="Footer navigation"
               className="flex flex-wrap gap-x-5 gap-y-2 md:justify-center"
             >
-              {navigationLinks.map((item) => (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  className="text-xs font-medium text-ink-secondary transition-colors duration-200 hover:text-accent-emerald-bright focus-visible:text-accent-emerald-bright"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {navigationLinks.map((item) => {
+                const href =
+                  isOnInsightsRoute && item.href.startsWith('#')
+                    ? `/${item.href}`
+                    : item.href
+                return (
+                  <a
+                    key={item.id}
+                    href={href}
+                    onClick={(event) => handleNavClick(event, item)}
+                    className="text-xs font-medium text-ink-secondary transition-colors duration-200 hover:text-accent-emerald-bright focus-visible:text-accent-emerald-bright"
+                  >
+                    {item.label}
+                  </a>
+                )
+              })}
             </nav>
           )}
 
@@ -99,37 +133,25 @@ export default function Footer() {
               className="flex flex-wrap items-center gap-x-4 gap-y-1.5 md:justify-center"
             >
               {socialLinks.map((item, index) => {
-                const url = typeof item.url === 'string' ? item.url.trim() : ''
+                const url = item.url.trim()
                 const key = item.id || item.label || index
 
-                if (url) {
-                  return (
-                    <li key={key}>
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${item.label} (opens in a new tab)`}
-                        className="group inline-flex items-center gap-1.5 text-xs text-ink-secondary transition-[color,transform] duration-200 hover:text-accent-emerald-bright focus-visible:text-accent-emerald-bright motion-safe:hover:-translate-y-px"
-                      >
-                        <SocialIcon id={item.id} />
-                        <span>{item.label}</span>
-                        <ExternalLink
-                          className="h-3 w-3 opacity-75 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </li>
-                  )
-                }
-
                 return (
-                  <li
-                    key={key}
-                    className="inline-flex items-center gap-1.5 text-xs text-ink-muted"
-                  >
-                    <SocialIcon id={item.id} />
-                    <span>{item.placeholder || item.label}</span>
+                  <li key={key}>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${item.label} (opens in a new tab)`}
+                      className="group inline-flex items-center gap-1.5 text-xs text-ink-secondary transition-[color,transform] duration-200 hover:text-accent-emerald-bright focus-visible:text-accent-emerald-bright motion-safe:hover:-translate-y-px"
+                    >
+                      <SocialIcon id={item.id} />
+                      <span>{item.label}</span>
+                      <ExternalLink
+                        className="h-3 w-3 opacity-75 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
                   </li>
                 )
               })}

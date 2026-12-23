@@ -202,10 +202,10 @@ export default function CyberHeroEnvironment() {
 
         const iconGroup = iconRefs.current[index]
         if (iconGroup) {
-          iconGroup.style.opacity = isSectorActive ? '1' : '0.28'
+          iconGroup.style.opacity = isSectorActive ? '1' : '0.42'
           iconGroup.style.color = isSectorActive
             ? accentColor
-            : 'var(--ink-muted)'
+            : 'var(--ink-secondary)'
           iconGroup.style.filter = isSectorActive
             ? `drop-shadow(0 0 6px ${accentColor})`
             : 'none'
@@ -213,7 +213,7 @@ export default function CyberHeroEnvironment() {
 
         const labelDot = labelDotRefs.current[index]
         if (labelDot) {
-          labelDot.style.opacity = isSectorActive ? '1' : '0.52'
+          labelDot.style.opacity = isSectorActive ? '1' : '0.62'
           labelDot.style.filter = isSectorActive
             ? `drop-shadow(0 0 4px ${accentColor})`
             : 'none'
@@ -261,7 +261,7 @@ export default function CyberHeroEnvironment() {
   return (
     <div
       ref={rootRef}
-      className="relative mx-auto w-full max-w-[230px] min-[375px]:max-w-[268px] min-[430px]:max-w-[292px] sm:max-w-[410px]"
+      className="relative mx-auto w-full max-w-[260px] min-[375px]:max-w-[288px] min-[430px]:max-w-[316px] sm:max-w-[400px] lg:max-w-[440px]"
     >
       <div className="relative aspect-square w-full">
         {/* Restrained emerald/teal atmospheric halo */}
@@ -301,8 +301,9 @@ export default function CyberHeroEnvironment() {
             cy="200"
             r="176"
             fill="none"
-            stroke="var(--core-ring-subtle)"
-            strokeWidth="1"
+            stroke="var(--core-ring)"
+            strokeWidth="1.15"
+            strokeOpacity="0.65"
           />
           <circle
             cx="200"
@@ -310,7 +311,7 @@ export default function CyberHeroEnvironment() {
             r="142"
             fill="none"
             stroke="var(--core-ring-subtle)"
-            strokeWidth="0.75"
+            strokeWidth="0.9"
             strokeDasharray="3 6"
           />
           <circle
@@ -318,8 +319,9 @@ export default function CyberHeroEnvironment() {
             cy="200"
             r="88"
             fill="none"
-            stroke="var(--core-ring-subtle)"
-            strokeWidth="0.75"
+            stroke="var(--core-ring)"
+            strokeWidth="0.85"
+            strokeOpacity="0.32"
           />
           <circle
             cx="200"
@@ -327,8 +329,8 @@ export default function CyberHeroEnvironment() {
             r="44"
             fill="none"
             stroke="var(--core-ring)"
-            strokeWidth="0.75"
-            strokeOpacity="0.55"
+            strokeWidth="0.9"
+            strokeOpacity="0.65"
           />
 
           {/* Subtle crosshair axes */}
@@ -338,8 +340,8 @@ export default function CyberHeroEnvironment() {
             x2="200"
             y2="376"
             stroke="var(--core-ring-subtle)"
-            strokeWidth="0.6"
-            strokeOpacity="0.5"
+            strokeWidth="0.75"
+            strokeOpacity="0.7"
           />
           <line
             x1="24"
@@ -347,8 +349,8 @@ export default function CyberHeroEnvironment() {
             x2="376"
             y2="200"
             stroke="var(--core-ring-subtle)"
-            strokeWidth="0.6"
-            strokeOpacity="0.5"
+            strokeWidth="0.75"
+            strokeOpacity="0.7"
           />
 
           {/* Radar sweep sector + outer circumference neon light locked in the same group */}
@@ -408,8 +410,8 @@ export default function CyberHeroEnvironment() {
                 }}
                 transform={`translate(${cx - ICON_HALF} ${cy - ICON_HALF})`}
                 style={{
-                  opacity: 0.28,
-                  color: 'var(--ink-muted)',
+                  opacity: 0.42,
+                  color: 'var(--ink-secondary)',
                   filter: 'none',
                   transition:
                     'opacity 300ms ease-out, color 300ms ease-out, filter 300ms ease-out',
@@ -481,7 +483,7 @@ export default function CyberHeroEnvironment() {
                   }}
                   aria-hidden="true"
                   className="relative flex h-1.5 w-1.5 shrink-0 items-center justify-center rounded-full transition-[opacity,filter] duration-300 ease-out sm:h-2.5 sm:w-2.5"
-                  style={{ opacity: isOverride ? 1 : 0.52 }}
+                  style={{ opacity: isOverride ? 1 : 0.62 }}
                 >
                   <span
                     className={`absolute inset-0 rounded-full border ${
@@ -503,10 +505,10 @@ export default function CyberHeroEnvironment() {
                   ref={(el) => {
                     labelTextRefs.current[index] = el
                   }}
-                  className={`font-mono text-[8px] font-medium tracking-[0.04em] uppercase transition-[color,text-shadow] duration-300 ease-out min-[375px]:text-[9px] min-[430px]:text-[9.5px] sm:text-[11px] sm:tracking-[0.09em] ${
+                  className={`font-mono text-[8.5px] font-medium tracking-[0.04em] uppercase transition-[color,text-shadow] duration-300 ease-out min-[375px]:text-[9.5px] min-[430px]:text-[10px] sm:text-[11px] sm:tracking-[0.09em] ${
                     isOverride
                       ? 'text-ink-primary'
-                      : 'text-ink-secondary/85 group-hover:text-ink-primary'
+                      : 'text-ink-secondary group-hover:text-ink-primary'
                   }`}
                 >
                   {action.shortLabel}
