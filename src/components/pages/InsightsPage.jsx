@@ -70,10 +70,19 @@ export default function InsightsPage({ onNavigate }) {
           </a>
 
           <header className="mb-8 max-w-2xl md:mb-10">
-            <h1 className="font-display text-[clamp(1.75rem,1.5vw+1.25rem,2.5rem)] leading-tight font-semibold tracking-tight text-ink-primary">
+            <div className="mb-3 flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-accent-emerald-bright shadow-[0_0_10px_rgba(52,211,153,0.75)]"
+              />
+              <span className="font-mono text-xs font-medium tracking-[0.1em] text-accent-emerald-bright uppercase">
+                Publication / Insights
+              </span>
+            </div>
+            <h1 className="font-display text-[clamp(1.875rem,1.6vw+1.25rem,2.625rem)] leading-tight font-semibold tracking-tight text-ink-primary">
               Insights
             </h1>
-            <p className="mt-3 text-left text-[0.9375rem] leading-[1.68] text-ink-secondary md:text-[1rem]">
+            <p className="mt-3 text-left text-[0.9375rem] leading-[1.7] text-ink-secondary md:text-[1rem]">
               Technical articles, security research notes, and hands-on lab
               writeups exploring application security, vulnerabilities, and AI
               security.
@@ -148,7 +157,7 @@ export default function InsightsPage({ onNavigate }) {
           </StaggerGroup>
         ) : (
           <Reveal immediate>
-            <div className="surface-card flex flex-col items-center justify-center px-6 py-14 text-center">
+            <div className="holo-panel flex flex-col items-center justify-center px-6 py-14 text-center">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright">
                 <BookOpen className="h-6 w-6" aria-hidden="true" />
               </div>

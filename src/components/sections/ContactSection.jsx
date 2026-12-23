@@ -295,25 +295,39 @@ export default function ContactSection() {
           <StaggerItem>
             <m.div
               whileHover={cardHover}
-              className="surface-card group space-y-4 p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-edge-accent hover:shadow-glow-blue"
+              className="holo-panel group space-y-5 p-6"
             >
-              <div className="flex items-start gap-3.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright transition-[transform,border-color,box-shadow] duration-200 ease-out group-hover:shadow-glow-blue motion-safe:group-hover:scale-105">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+              <span aria-hidden="true" className="holo-scan-overlay" />
+              <div className="relative flex items-center justify-between border-b border-edge-subtle pb-3">
+                <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-accent-emerald-bright uppercase">
+                  Direct Channels
+                </p>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-ink-muted">
+                  <span
+                    aria-hidden="true"
+                    className="intel-node-pulse h-1.5 w-1.5 rounded-full bg-accent-emerald-bright"
+                  />
+                  ONLINE
+                </span>
+              </div>
+
+              <div className="relative flex items-start gap-3.5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright transition-[transform,border-color,box-shadow] duration-200 ease-out group-hover:shadow-glow-blue motion-safe:group-hover:scale-105">
+                  <Mail className="h-4.5 w-4.5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-ink-muted">
+                  <p className="font-mono text-[11px] font-medium tracking-wide text-ink-muted uppercase">
                     {CONTACT.email?.label || 'Email'}
                   </p>
                   {emailValue && emailHref ? (
                     <a
                       href={emailHref}
-                      className="text-sm font-medium break-all text-ink-primary transition-colors duration-200 hover:text-accent-emerald-bright"
+                      className="mt-0.5 block text-sm font-medium break-all text-ink-primary transition-colors duration-200 hover:text-accent-emerald-bright"
                     >
                       {emailValue}
                     </a>
                   ) : (
-                    <p className="text-sm font-medium text-ink-secondary">
+                    <p className="mt-0.5 text-sm font-medium text-ink-secondary">
                       {emailPlaceholder}
                     </p>
                   )}
@@ -321,15 +335,15 @@ export default function ContactSection() {
               </div>
 
               {location && (
-                <div className="flex items-start gap-3.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-edge-violet bg-accent-teal-soft text-accent-teal-bright transition-[transform,border-color,box-shadow] duration-200 ease-out group-hover:border-edge-accent group-hover:shadow-glow-blue motion-safe:group-hover:scale-105">
-                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                <div className="relative flex items-start gap-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-edge-violet bg-accent-teal-soft text-accent-teal-bright transition-[transform,border-color,box-shadow] duration-200 ease-out group-hover:border-edge-accent group-hover:shadow-glow-blue motion-safe:group-hover:scale-105">
+                    <MapPin className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-xs font-medium text-ink-muted">
+                    <p className="font-mono text-[11px] font-medium tracking-wide text-ink-muted uppercase">
                       Location
                     </p>
-                    <p className="text-sm font-medium text-ink-primary">
+                    <p className="mt-0.5 text-sm font-medium text-ink-primary">
                       {location}
                     </p>
                   </div>
@@ -342,12 +356,13 @@ export default function ContactSection() {
             <StaggerItem>
               <m.div
                 whileHover={cardHover}
-                className="surface-card space-y-3 p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-edge-accent hover:shadow-glow-blue"
+                className="holo-panel group space-y-3.5 p-6"
               >
-                <p className="font-mono text-xs tracking-wider text-ink-muted uppercase">
+                <span aria-hidden="true" className="holo-scan-overlay" />
+                <p className="relative font-mono text-[11px] font-medium tracking-[0.08em] text-accent-teal-bright uppercase">
                   Connect
                 </p>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="relative flex flex-wrap gap-2.5">
                   {profileLinks.map((item, index) => {
                     const url = cleanString(item.url)
                     const key = item.id || item.label || index
@@ -359,7 +374,7 @@ export default function ContactSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${item.label} (opens in a new tab)`}
-                        className="group/link inline-flex items-center gap-2 rounded-md border border-edge-default bg-canvas-subtle px-3 py-2 text-xs font-medium text-ink-secondary transition-[border-color,background-color,color,transform] duration-200 hover:border-edge-accent hover:bg-accent-emerald-soft hover:text-ink-primary motion-safe:hover:-translate-y-0.5"
+                        className="group/link inline-flex items-center gap-2 rounded-md border border-edge-default bg-canvas-subtle/90 px-3.5 py-2 text-xs font-medium text-ink-secondary transition-[border-color,background-color,color,box-shadow,transform] duration-200 hover:border-edge-accent hover:bg-accent-emerald-soft hover:text-ink-primary hover:shadow-glow-blue motion-safe:hover:-translate-y-0.5"
                       >
                         <SocialIcon id={item.id} />
                         <span>{item.label}</span>
@@ -377,7 +392,38 @@ export default function ContactSection() {
         </StaggerGroup>
 
         <Reveal delay={0.12} className="lg:col-span-7">
-          <div className="surface-card p-6 transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-edge-accent">
+          <div className="holo-panel overflow-hidden">
+            {/* Console communication header bar */}
+            <div className="flex h-10 items-center justify-between gap-3 border-b border-edge-subtle bg-canvas-subtle/80 px-5">
+              <div className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    showSuccess
+                      ? 'bg-accent-emerald-bright shadow-[0_0_8px_rgba(52,211,153,0.9)]'
+                      : isSubmitting
+                        ? 'intel-node-pulse bg-cyan-400'
+                        : status.type === 'error'
+                          ? 'bg-status-danger'
+                          : 'bg-accent-emerald-bright/85'
+                  }`}
+                />
+                <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-ink-secondary uppercase">
+                  {showSuccess
+                    ? 'Transmission Sent'
+                    : isSubmitting
+                      ? 'Transmitting...'
+                      : status.type === 'error'
+                        ? 'Validation Required'
+                        : 'Message Console'}
+                </span>
+              </div>
+              <span className="font-mono text-[10.5px] text-ink-muted">
+                HTTPS · TLS
+              </span>
+            </div>
+
+            <div className="p-6">
             <AnimatePresence mode="wait" initial={false}>
               {showSuccess ? (
                 <m.div
@@ -646,6 +692,7 @@ export default function ContactSection() {
           </m.form>
               )}
             </AnimatePresence>
+            </div>
           </div>
         </Reveal>
       </div>

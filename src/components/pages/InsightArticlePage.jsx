@@ -64,8 +64,8 @@ const MARKDOWN_COMPONENTS = {
     </blockquote>
   ),
   pre: ({ children }) => (
-    <div className="my-6 overflow-x-auto rounded-lg border border-edge-default bg-canvas-subtle p-4 shadow-sm">
-      <pre className="font-mono text-[0.8125rem] leading-relaxed text-ink-primary">
+    <div className="my-6 overflow-x-auto rounded-lg border border-edge-accent/25 bg-[#0a0f0e] p-4 shadow-[0_14px_36px_-18px_rgba(0,0,0,0.75)]">
+      <pre className="font-mono text-[0.8125rem] leading-[1.65] text-[#e2e8e6]">
         {children}
       </pre>
     </div>
@@ -176,9 +176,17 @@ export default function InsightArticlePage({ slug, onNavigate }) {
             <span>Back to Insights</span>
           </a>
 
-          <header className="mb-8 border-b border-edge-subtle pb-8">
+          <header className="holo-panel mb-10 p-6 sm:p-8">
             <div className="mb-4 flex flex-wrap items-center gap-3">
-              <span className="rounded-pill border border-edge-accent bg-accent-emerald-soft px-2.5 py-0.5 font-mono text-xs text-accent-emerald-bright">
+              <span
+                className={`rounded-pill border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+                  article.category === 'Security Research'
+                    ? 'border-cyan-400/35 bg-cyan-400/10 text-cyan-300'
+                    : article.category === 'Lab Writeups'
+                      ? 'border-edge-violet bg-accent-teal-soft text-accent-teal-bright'
+                      : 'border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright'
+                }`}
+              >
                 {article.category}
               </span>
 

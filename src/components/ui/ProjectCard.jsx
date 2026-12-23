@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  CheckCircle2,
   Clock,
   Code2,
   Cpu,
@@ -20,7 +21,7 @@ const PROJECT_ICONS = {
 /**
  * Reusable project presentation card decoupled from project data storage.
  */
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, index }) {
   const prefersReducedMotion = useReducedMotion()
   const cardHover = prefersReducedMotion
     ? undefined
@@ -37,32 +38,88 @@ export default function ProjectCard({ project }) {
     typeof project.problem === 'string' ? project.problem.trim() : ''
   const PreviewIcon = PROJECT_ICONS[project.id] ?? ShieldCheck
   const domainLabel = project.type || project.category
+  const isPlanned =
+    typeof project.status === 'string' &&
+    project.status.trim().toLowerCase() === 'planned'
+  const isAiProject = project.category === 'AI Security'
+  const projectCode =
+    typeof index === 'number'
+      ? `PRJ-${String(index + 1).padStart(2, '0')}`
+      : null
 
   const hasLinks = Boolean(githubUrl || liveDemoUrl)
 
   return (
     <m.article
       whileHover={cardHover}
-      className="group surface-card flex h-full w-full flex-col overflow-hidden transition-[border-color,box-shadow] duration-200 ease-out hover:border-edge-accent hover:shadow-glow-blue"
+      className={`group holo-panel flex h-full w-full flex-col ${
+        isAiProject ? 'holo-panel-accent' : ''
+      }`}
     >
-      <div className="relative flex h-28 shrink-0 items-center justify-center overflow-hidden border-b border-edge-subtle bg-canvas-subtle sm:h-32">
+      <span aria-hidden="true" className="holo-scan-overlay" />
+
+      <div className="relative flex h-32 shrink-0 items-center justify-center overflow-hidden border-b border-edge-subtle bg-canvas-subtle/90 sm:h-36">
         <div
           aria-hidden="true"
-          className="bg-tech-grid pointer-events-none absolute inset-0 opacity-65 transition-opacity duration-200 group-hover:opacity-90"
+          className="holo-grid-subtle pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100"
         />
-        <div className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-out group-hover:border-edge-accent group-hover:shadow-glow-blue motion-safe:group-hover:scale-105">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: isAiProject
+              ? 'radial-gradient(50% 70% at 50% 50%, rgba(34, 211, 238, 0.16), transparent 72%)'
+              : 'radial-gradient(50% 70% at 50% 50%, rgba(16, 185, 129, 0.14), transparent 72%)',
+          }}
+        />
+
+        {projectCode && (
+          <span className="absolute top-3 left-3.5 font-mono text-[10.5px] tracking-[0.08em] text-ink-muted">
+            {projectCode}
+          </span>
+        )}
+
+        {project.category && (
+          <span className="absolute top-3 right-3.5 font-mono text-[10.5px] tracking-[0.05em] text-accent-teal-bright/85 uppercase">
+            {project.category}
+          </span>
+        )}
+
+        <div
+          className={`relative flex h-13 w-13 items-center justify-center rounded-xl border transition-[transform,border-color,box-shadow] duration-200 ease-out motion-safe:group-hover:scale-105 ${
+            isAiProject
+              ? 'border-cyan-400/45 bg-cyan-400/12 text-cyan-300 shadow-[0_0_28px_-8px_rgba(34,211,238,0.5)]'
+              : 'border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright shadow-[0_0_24px_-8px_rgba(16,185,129,0.45)]'
+          }`}
+        >
           <PreviewIcon className="h-6 w-6" aria-hidden="true" />
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
+      <div className="relative flex flex-1 flex-col p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <p className="font-mono text-xs font-medium tracking-wide text-accent-teal-bright">
             {domainLabel}
           </p>
           {project.status && (
-            <span className="inline-flex items-center gap-1 rounded-pill border border-edge-default bg-canvas-subtle px-2.5 py-0.5 font-mono text-xs text-ink-secondary">
-              <Clock className="h-3 w-3 shrink-0 opacity-80" aria-hidden="true" />
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-pill border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+                isPlanned
+                  ? 'border-dashed border-edge-default bg-canvas-subtle/80 text-ink-secondary'
+                  : 'border-edge-accent bg-accent-emerald-soft text-accent-emerald-bright'
+              }`}
+            >
+              {isPlanned ? (
+                <Clock
+                  className="h-3 w-3 shrink-0 text-amber-400/90"
+                  aria-hidden="true"
+                />
+              ) : (
+                <CheckCircle2
+                  className="h-3 w-3 shrink-0 text-accent-emerald-bright"
+                  aria-hidden="true"
+                />
+              )}
               <span>{project.status}</span>
             </span>
           )}
@@ -73,12 +130,12 @@ export default function ProjectCard({ project }) {
         </h3>
 
         {problem && (
-          <p className="mb-3 border-l-2 border-edge-accent/60 pl-3 text-left text-[0.8125rem] leading-[1.55] text-ink-muted">
+          <p className="mb-3.5 rounded-r border-l-2 border-edge-accent/65 bg-canvas-subtle/50 py-2 pr-2.5 pl-3 text-left text-[0.8125rem] leading-[1.55] text-ink-muted">
             {problem}
           </p>
         )}
 
-        <p className="text-left text-[0.875rem] leading-[1.65] text-ink-secondary">
+        <p className="text-left text-[0.875rem] leading-[1.68] text-ink-secondary">
           {project.description}
         </p>
 
@@ -89,7 +146,7 @@ export default function ProjectCard({ project }) {
                 {technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-edge-subtle bg-canvas-subtle px-2.5 py-1 font-mono text-xs leading-tight text-ink-muted transition-colors duration-200 hover:border-edge-accent hover:bg-accent-emerald-soft hover:text-ink-primary"
+                    className="rounded-md border border-edge-subtle bg-canvas-subtle/90 px-2.5 py-1 font-mono text-xs leading-tight text-ink-muted transition-colors duration-200 hover:border-edge-accent hover:bg-accent-emerald-soft hover:text-ink-primary"
                   >
                     {tech}
                   </span>
